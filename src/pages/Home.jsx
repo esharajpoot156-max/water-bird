@@ -1,9 +1,7 @@
 // Home page: 3D story, introduction, services, customers,
 // CEO message, location and enquiry section
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import services from '../data/services.js'
-import Hero3D from '../components/Hero3D.jsx'
+import HeroSlider from '../components/HeroSlider.jsx'
 import Customers from '../components/Customers.jsx'
 import CeoMessage from '../components/CeoMessage.jsx'
 import Location from '../components/Location.jsx'
@@ -19,8 +17,8 @@ function Home() {
 
   return (
     <>
-      {/* 3D scroll story */}
-      <Hero3D />
+      {/* Video hero */}
+      <HeroSlider/>
 
       {/* Company introduction */}
       <AboutSection />
@@ -30,15 +28,6 @@ function Home() {
       <Customers />
       <CeoMessage />
       <Location />
-
-      {/* Enquiry call-to-action */}
-      <section className="cta">
-        <div className="container">
-          <h2>Need a water treatment solution?</h2>
-          <p>Talk to Water Bird about your requirements.</p>
-          <Link to="/contact-us" className="btn btn-outline">Request a Quote</Link>
-        </div>
-      </section>
     </>
   )
 }

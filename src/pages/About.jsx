@@ -1,140 +1,123 @@
-// About Us page: animated banner, counters, values, service explorer,
-// CEO message and quality policy
+// About Us: intro images, mission and vision, values, service panels, CEO and policy
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import services from '../data/services.js'
 import CeoMessage from '../components/CeoMessage.jsx'
 import QualityPolicy from '../components/QualityPolicy.jsx'
-import AboutSection from '../components/AboutSection.jsx'
 import './About.css'
 
-// The four themes shown on the CEO poster
+// Path of a service image in the public folder
+const image = (slug) => `${import.meta.env.BASE_URL}images/services/${slug}.jpg`
+// Hides a missing image so the blue background remains
+const hide = (e) => { e.currentTarget.style.display = 'none' }
+
+const circles = ['boiler-water-treatment', 'ro-plant', 'swimming-pool-treatment',
+  'waste-water-treatment', 'softening-plant', 'cooling-water-treatment']
+
+// DRAFT TEXT: Water Bird must approve values, mission and vision
 const values = [
-  { title: 'Water Treatment Solutions', text: 'Reliable and sustainable solutions that help industries operate efficiently.' },
-  { title: 'Quality & Reliability', text: 'We remain committed to quality and value the trust of our customers.' },
-  { title: 'Sustainability', text: 'Helping to save water and protect the environment.' },
-  { title: 'Long-Term Partnership', text: 'Building lasting relationships with our customers.' },
+  ['Quality', 'We remain committed to quality in the solutions we deliver.'],
+  ['Trust', 'We value the trust our customers place in us.'],
+  ['Innovation', 'We look for better ways to meet water treatment needs.'],
+  ['Sustainability', 'We aim to help save water and protect the environment.'],
 ]
 
-// Fades its content in when it scrolls into view
-function Reveal({ children }) {
+const panels = [
+  ['Water Treatment', 'Boiler, cooling and drinking water', 'boiler-water-treatment'],
+  ['Waste Water', 'Responsible treatment of used water', 'waste-water-treatment'],
+  ['Plants', 'R.O, D.M and softening plants', 'ro-plant'],
+  ['Pool Treatment', 'Clean and maintained pool water', 'swimming-pool-treatment'],
+  ['Water Proofing', 'Protection for buildings', 'water-proofing'],
+]
+
+// Animates its content when it scrolls into view
+function Reveal({ children, className = '' }) {
   const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
+  const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect() // animate only once
-        }
-      },
-      { threshold: 0.15 },
-    )
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setShow(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.15 })
     observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])
 
-  return <div ref={ref} className={visible ? 'reveal show' : 'reveal'}>{children}</div>
-}
-
-// Counts from 0 up to the given number
-function CountUp({ end }) {
-  const [value, setValue] = useState(0)
-
-  useEffect(() => {
-    let frame
-    let start
-    const step = (time) => {
-      start = start ?? time
-      const progress = Math.min((time - start) / 1500, 1) // 1.5 seconds
-      setValue(Math.round(progress * end))
-      if (progress < 1) frame = requestAnimationFrame(step)
-    }
-    frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
-  }, [end])
-
-  return <strong>{value}</strong>
+  return <div ref={ref} className={`reveal ${show ? 'show' : ''} ${className}`}>{children}</div>
 }
 
 function About() {
-  const [activeValue, setActiveValue] = useState(0)
-  const [activeService, setActiveService] = useState(0)
-  const years = new Date().getFullYear() - 2007
-  const service = services[activeService]
-
-  // Sets the browser tab title
   useEffect(() => {
     document.title = 'About Us | Water Bird'
   }, [])
 
   return (
     <>
-      {/* Banner with moving water */}
-      <section className="about-hero">
-        <div className="container about-hero-content">
-          <h1>About Water Bird</h1>
-          <p>Water Treatment &amp; Engineering since 2007</p>
+      {/* Introduction with two overlapping images */}
+      <section className="ab-section container ab-split">
+        <Reveal>
+          <p className="ab-tag">Since 2007</p>
+          <h1>Water, Treated With Care</h1>
+          <p>
+            Water Bird is a water treatment and engineering company. Our focus is to deliver
+            reliable and sustainable solutions that help industries operate efficiently,
+            save water and protect the environment.
+          </p>
+          <Link to="/contact-us" className="btn btn-primary">Work With Us</Link>
+        </Reveal>
+        <Reveal className="ab-images">
+          <div className="ab-image-tall"><img src={image('ro-plant')} alt="" onError={hide} /></div>
+          <div className="ab-image-small"><img src={image('drinking-water-treatment')} alt="" onError={hide} /></div>
+        </Reveal>
+      </section>
+
+      {/* Rotating circles beside mission and vision */}
+      <section className="ab-section container ab-split">
+        <div className="orbit" aria-hidden="true">
+          {circles.map((slug, i) => (
+            <span key={slug} style={{ '--i': i }}>
+              <img src={image(slug)} alt="" onError={hide} />
+            </span>
+          ))}
+          <strong>Water Bird</strong>
         </div>
-        <div className="about-water" aria-hidden="true">
-          <span />
-          <span />
+        <Reveal>
+          <h2>Our Mission</h2>
+          <p>To provide dependable water treatment solutions suited to each customer’s needs.</p>
+          <h2>Our Vision</h2>
+          <p>A future where water is used wisely and treated responsibly.</p>
+        </Reveal>
+      </section>
+
+      {/* Values */}
+      <section className="ab-section ab-values">
+        <div className="container">
+          <Reveal><h2>Our Values</h2></Reveal>
+          {values.map(([title, text]) => (
+            <Reveal key={title} className="ab-value">
+              <span className="ab-drop" />
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <AboutSection />
-
-      {/* Click a card to read about it */}
-      <section className="section section-light">
-        <div className="container">
-          <Reveal>
-            <h2 className="about-title">What We Stand For</h2>
-            <div className="value-grid">
-              {values.map((value, index) => (
-                <button
-                  key={value.title}
-                  type="button"
-                  className={index === activeValue ? 'value-card active' : 'value-card'}
-                  aria-pressed={index === activeValue}
-                  onClick={() => setActiveValue(index)}
-                >
-                  {value.title}
-                </button>
-              ))}
+      {/* Panels that widen on hover */}
+      <section className="ab-panels">
+        {panels.map(([title, text, slug]) => (
+          <Link key={slug} to={`/services/${slug}`}>
+            <img src={image(slug)} alt="" onError={hide} />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
-            <p key={activeValue} className="value-text">{values[activeValue].text}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Service explorer: list on the left, details on the right */}
-      <section className="section">
-        <div className="container">
-          <Reveal>
-            <h2 className="about-title">What We Do</h2>
-            <div className="explorer">
-              <div className="explorer-list">
-                {services.map((item, index) => (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    className={index === activeService ? 'active' : ''}
-                    aria-pressed={index === activeService}
-                    onClick={() => setActiveService(index)}
-                  >
-                    {item.title}
-                  </button>
-                ))}
-              </div>
-              <div key={service.slug} className="explorer-panel">
-                <h3>{service.title}</h3>
-                <p>{service.intro}</p>
-                <Link to={`/services/${service.slug}`} className="btn btn-outline">View Service</Link>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+          </Link>
+        ))}
       </section>
 
       <CeoMessage />

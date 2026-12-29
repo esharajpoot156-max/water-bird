@@ -1,12 +1,18 @@
-/* Styles for the header and navigation */
+/* Header and large menu */
 
-/* Header stays at the top while scrolling */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--white);
-  box-shadow: var(--shadow);
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(11, 42, 74, 0.1);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Lets the Home video sit behind the header */
+main .hs {
+  margin-top: -72px;
+  min-height: 100vh;
 }
 
 .header-inner {
@@ -16,93 +22,122 @@
   min-height: 72px;
 }
 
-/* Text logo */
 .logo {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   font-weight: 800;
-  color: var(--navy);
+  color: #0b2a4a;
 }
 
 .logo span {
-  color: var(--blue);
+  color: #1282c4;
 }
 
-/* Navigation links */
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 2.25rem;
 }
 
-/* :not(.btn) keeps the WhatsApp button's own colours */
-.nav a:not(.btn),
-.dropdown-toggle {
-  color: var(--navy);
+.nav > a,
+.mega-toggle {
   font: inherit;
   font-weight: 600;
+  color: #0b2a4a;
 }
 
-.nav a:not(.btn):hover,
-.nav a:not(.btn).active,
-.dropdown-toggle:hover {
-  color: var(--blue-dark);
-}
-
-.dropdown-toggle {
+.mega-toggle {
   background: none;
   border: none;
   cursor: pointer;
 }
 
-/* Dropdown list, hidden by default */
-.dropdown {
-  position: relative;
+/* Full header height, so the menu stays open when the mouse moves down */
+.mega-wrap {
+  display: flex;
+  align-items: center;
+  height: 72px;
 }
 
-.dropdown-menu {
-  display: none;
+/* Large white panel with three columns */
+.mega {
   position: absolute;
   top: 100%;
-  left: 0;
-  min-width: 260px;
-  padding: 0.5rem 0;
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(1200px, 92%);
+  padding: 2rem 1rem;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 24px 50px rgba(11, 42, 74, 0.25);
+  transform: translateX(-50%);
 }
 
-.dropdown-menu a {
+.mega-column {
+  padding: 0 1.5rem;
+  border-right: 1px solid #d5e5ee;
+}
+
+.mega-column:last-child {
+  border-right: none;
+}
+
+/* Column heading with a short blue bar */
+.mega-column p {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #d5e5ee;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0b2a4a;
+  text-transform: uppercase;
+}
+
+.mega-column p::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 8px;
+  margin-right: 0.75rem;
+  background: #1282c4;
+}
+
+.mega-column a {
   display: block;
-  padding: 0.5rem 1.25rem;
+  padding: 0.55rem 0;
+  color: #425b73;
+  font-weight: 500;
 }
 
-.dropdown-menu a:hover {
-  background: var(--light);
+.mega-column a:hover,
+.mega-column a.active {
+  color: #0c669c;
+  transform: translateX(6px);
 }
 
-/* Opens on click */
-.dropdown-menu.show {
-  display: block;
+/* Transparent header with white text over the video */
+.header-clear {
+  background: transparent;
+  box-shadow: none;
 }
 
-/* Also opens on hover on large screens */
-@media (min-width: 901px) {
-  .dropdown:hover .dropdown-menu {
-    display: block;
-  }
+.header-clear .logo,
+.header-clear .logo span,
+.header-clear .nav > a,
+.header-clear .mega-toggle,
+.header-clear .menu-toggle {
+  color: #ffffff;
 }
 
-/* Menu button, hidden on large screens */
 .menu-toggle {
   display: none;
   background: none;
   border: none;
   font-size: 1.8rem;
-  color: var(--navy);
+  color: #0b2a4a;
   cursor: pointer;
 }
 
-/* Mobile and tablet layout */
+/* Phones and tablets: one column menu */
 @media (max-width: 900px) {
   .menu-toggle {
     display: block;
@@ -117,20 +152,33 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.25rem 4%;
     max-height: calc(100vh - 72px);
     overflow-y: auto;
-    background: var(--white);
-    box-shadow: var(--shadow);
+    padding: 1.25rem 4%;
+    background: #ffffff;
   }
 
   .nav.nav-open {
     display: flex;
   }
 
-  /* Dropdown sits inside the menu instead of floating */
-  .dropdown-menu {
+  .mega-wrap {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mega {
     position: static;
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding: 1rem 0 0;
     box-shadow: none;
+    transform: none;
+  }
+
+  .mega-column {
+    padding: 0;
+    border-right: none;
   }
 }

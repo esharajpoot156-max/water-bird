@@ -9,6 +9,12 @@ function Footer() {
 
   return (
     <footer className="footer">
+      {/* Enquiry strip above the columns */}
+      <div className="container footer-top">
+        <h2>Let’s talk about your water.</h2>
+        <Link to="/contact-us" className="btn btn-primary">Get In Touch →</Link>
+      </div>
+
       <div className="container footer-grid">
         {/* Company summary */}
         <div>

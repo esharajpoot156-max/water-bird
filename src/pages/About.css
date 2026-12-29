@@ -1,53 +1,29 @@
-/* Styles for the About Us page */
+/* Styles and animations for the About page */
 
-/* Banner */
-.about-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 6rem 0 9rem;
-  background: linear-gradient(160deg, var(--navy), var(--blue-dark));
-  color: var(--white);
-  text-align: center;
+.ab-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
 }
 
-.about-hero h1 {
-  color: var(--white);
+.ab-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 4rem;
+  align-items: center;
 }
 
-.about-hero-content {
-  position: relative;
-  z-index: 1;
+.ab-tag {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #0c669c;
+  font-weight: 700;
 }
 
-/* Water: large rounded squares rotating below the banner look like waves */
-.about-water span {
-  position: absolute;
-  left: 50%;
-  top: calc(100% - 60px);
-  width: 200vw;
-  height: 200vw;
-  margin-left: -100vw;
-  border-radius: 46%;
-  background: rgba(255, 255, 255, 0.35);
-  animation: spin 14s linear infinite;
-}
-
-.about-water span:nth-child(2) {
-  top: calc(100% - 45px);
-  border-radius: 47%;
-  background: var(--white);
-  animation-duration: 20s;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Fade and slide up on scroll */
+/* Slide up on scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s, transform 0.7s;
+  transform: translateY(50px);
+  transition: opacity 0.8s, transform 0.8s;
 }
 
 .reveal.show {
@@ -55,149 +31,187 @@
   transform: none;
 }
 
-/* Introduction beside counters */
-.about-intro {
+/* Two overlapping images */
+.ab-images {
+  position: relative;
+  height: 520px;
+}
+
+.ab-image-tall,
+.ab-image-small {
+  position: absolute;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1282c4, #0b2a4a);
+}
+
+.ab-image-tall {
+  top: 0;
+  right: 0;
+  width: 70%;
+  height: 440px;
+}
+
+.ab-image-small {
+  left: 0;
+  bottom: 0;
+  width: 60%;
+  height: 230px;
+  box-shadow: 0 20px 40px rgba(11, 42, 74, 0.25);
+  animation: ab-float 5s ease-in-out infinite;
+}
+
+.ab-images img,
+.orbit img,
+.ab-panels img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes ab-float {
+  50% { transform: translateY(-16px); }
+}
+
+/* Circles moving around the company name */
+.orbit {
+  --radius: clamp(105px, 17vw, 190px);
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 3rem;
-  align-items: center;
+  place-items: center;
+  height: calc(var(--radius) * 2 + 110px);
 }
 
-.about-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+.orbit::before {
+  content: '';
+  position: absolute;
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+  border: 1px dashed #1282c4;
+  border-radius: 50%;
 }
 
-.about-stats div {
-  display: grid;
-  padding: 2rem 1rem;
-  text-align: center;
-  background: var(--light);
-  border-bottom: 5px solid var(--blue);
-  border-radius: 20px;
+.orbit strong {
+  font-size: 1.4rem;
+  color: #0b2a4a;
 }
 
-.about-stats strong {
-  font-size: 3rem;
-  color: var(--blue-dark);
+.orbit span {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  background: #1282c4;
+  box-shadow: 0 10px 24px rgba(11, 42, 74, 0.2);
+  animation: orbit 40s linear infinite;
+  animation-delay: calc(var(--i) * -40s / 6); /* spaces the six circles */
 }
 
-.about-title {
-  text-align: center;
-  margin-bottom: 2rem;
+/* Second rotation cancels the first, so pictures stay upright */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--radius)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--radius)) rotate(-360deg); }
 }
 
-/* Clickable value cards */
-.value-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+/* Values list */
+.ab-values {
+  background: #f5fafd;
 }
 
-.value-card {
-  padding: 1.75rem 1rem;
-  font: inherit;
-  font-weight: 700;
-  color: var(--navy);
-  background: var(--white);
-  border: 2px solid var(--border);
-  border-radius: 20px;
-  cursor: pointer;
-  transition: transform 0.25s, background 0.25s, color 0.25s;
+.ab-value {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-.value-card:hover {
-  transform: translateY(-5px);
+.ab-drop {
+  flex: 0 0 34px;
+  height: 34px;
+  margin-top: 0.5rem;
+  background: #1282c4;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
 }
 
-.value-card.active {
-  background: var(--blue-dark);
-  border-color: var(--blue-dark);
-  color: var(--white);
+/* Image panels */
+.ab-panels {
+  display: flex;
+  min-height: 380px;
 }
 
-.value-text {
-  margin: 2rem auto 0;
-  max-width: 650px;
-  text-align: center;
-  font-size: 1.15rem;
-  animation: appear 0.4s ease;
+.ab-panels a {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #0b2a4a;
+  color: #ffffff;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  transition: flex 0.5s;
 }
 
-/* Service explorer */
-.explorer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 2rem;
+.ab-panels a:hover,
+.ab-panels a:focus-visible {
+  flex: 2;
 }
 
-.explorer-list {
-  display: grid;
-  gap: 0.5rem;
+.ab-panels img {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  transition: opacity 0.5s, transform 0.8s;
 }
 
-.explorer-list button {
-  padding: 0.75rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  color: var(--navy);
-  background: var(--light);
-  border: none;
-  border-left: 4px solid transparent;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: padding 0.2s;
+.ab-panels a:hover img {
+  opacity: 0.75;
+  transform: scale(1.08);
 }
 
-.explorer-list button:hover,
-.explorer-list button.active {
-  padding-left: 1.5rem;
-  border-left-color: var(--blue);
+.ab-panels div {
+  position: relative;
+  padding: 1.5rem;
+  text-shadow: 0 2px 8px #0b2a4a;
 }
 
-.explorer-list button.active {
-  background: var(--navy);
-  color: var(--white);
+.ab-panels h3 {
+  color: #ffffff;
 }
 
-/* Details of the selected service */
-.explorer-panel {
-  align-self: center;
-  padding: 2.5rem;
-  background: linear-gradient(135deg, var(--light), #d8effc);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
-  animation: appear 0.4s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Tablets and phones: one column, service buttons in two columns */
+/* Phones */
 @media (max-width: 800px) {
-  .explorer {
-    grid-template-columns: minmax(0, 1fr);
+  .ab-panels {
+    flex-direction: column;
   }
 
-  .explorer-list {
-    grid-template-columns: 1fr 1fr;
+  .ab-panels a {
+    min-height: 150px;
   }
 
-  .explorer-panel {
-    padding: 1.5rem;
+  .ab-images {
+    height: 380px;
+  }
+
+  .ab-image-tall {
+    height: 300px;
+  }
+
+  .ab-image-small {
+    height: 170px;
   }
 }
 
 /* Less motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
-  .about-water span,
-  .value-text,
-  .explorer-panel {
+  .ab-image-small,
+  .orbit span {
     animation: none;
+  }
+
+  .orbit span {
+    transform: rotate(calc(var(--i) * 60deg)) translateX(var(--radius))
+      rotate(calc(var(--i) * -60deg));
   }
 
   .reveal {
