@@ -5,9 +5,10 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
-import ServicePage from './pages/ServicePage.jsx'
+//import ServicePage from './pages/ServicePage.jsx'
 import Contact from './pages/Contact.jsx'
 import SiteEffects from './components/SiteEffects.jsx'
+import ServicePage from './pages/ServiceDetail.jsx'
 
 // Shown for any unknown URL (404)
 function NotFound() {

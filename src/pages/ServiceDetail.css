@@ -1,0 +1,251 @@
+/* Corporate style service page */
+
+/* Photo hero */
+.sd-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 75vh;
+  overflow: hidden;
+  background: #0b2a4a;
+  color: #ffffff;
+}
+
+.sd-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: sd-zoom 8s ease-out both;
+}
+
+/* Dark layer for readable text */
+.sd-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 20, 38, 0.88), rgba(5, 20, 38, 0.35));
+}
+
+.sd-hero-text {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0;
+  animation: sd-rise 0.9s ease both;
+}
+
+.sd-hero h1 {
+  max-width: 750px;
+  color: #ffffff;
+}
+
+.sd-hero p {
+  max-width: 620px;
+}
+
+@keyframes sd-zoom {
+  from { transform: scale(1.12); }
+}
+
+@keyframes sd-rise {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+.sd-tag {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #1282c4;
+}
+
+.sd-hero .sd-tag,
+.sd-hero .sd-tag a,
+.sd-dark .sd-tag {
+  color: #6cc4f5;
+}
+
+/* Section menu stays under the header */
+.sd-menu {
+  position: sticky;
+  top: 72px;
+  z-index: 50;
+  background: #ffffff;
+  border-bottom: 1px solid #d5e5ee;
+}
+
+.sd-menu .container {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.sd-menu a:last-child {
+  margin-left: auto;
+}
+
+/* Sections */
+.sd-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  scroll-margin-top: 130px; /* clears the header and section menu */
+}
+
+.sd-grey {
+  background: #f5fafd;
+}
+
+.sd-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 4rem;
+  align-items: center;
+}
+
+.sd-picture {
+  height: 420px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1282c4, #0b2a4a);
+}
+
+.sd-picture img,
+.sd-cards img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Applications as large lined rows */
+.sd-rows li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #d5e5ee;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0b2a4a;
+  transition: padding 0.3s, color 0.3s;
+}
+
+.sd-rows li:hover {
+  padding-left: 1rem;
+  color: #1282c4;
+}
+
+/* Approach steps */
+.sd-steps,
+.sd-benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  list-style: none;
+}
+
+.sd-steps {
+  counter-reset: step;
+}
+
+.sd-steps li {
+  padding-top: 1rem;
+  border-top: 3px solid #d5e5ee;
+  font-weight: 600;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.sd-steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-size: 2rem;
+  color: #1282c4;
+}
+
+.sd-steps li:hover {
+  border-color: #1282c4;
+  transform: translateY(-6px);
+}
+
+/* Dark benefits band */
+.sd-dark {
+  background: #0b2a4a;
+  color: #ffffff;
+}
+
+.sd-dark h2 {
+  color: #ffffff;
+}
+
+.sd-benefits li {
+  padding: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.3s;
+}
+
+.sd-benefits li:hover {
+  background: #0c669c;
+}
+
+/* Related picture cards */
+.sd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.sd-cards a {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  background: #0b2a4a;
+}
+
+.sd-cards img {
+  opacity: 0.6;
+  transition: transform 0.6s, opacity 0.6s;
+}
+
+.sd-cards a:hover img {
+  opacity: 0.85;
+  transform: scale(1.1);
+}
+
+.sd-cards h3 {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 0.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 8px #0b2a4a;
+}
+
+/* Final call-to-action */
+.sd-cta {
+  padding: 4rem 0;
+  text-align: center;
+  background: #eaf6fc;
+}
+
+.sd-cta .btn {
+  margin: 0.4rem;
+}
+
+/* Sections fade in on scroll, in browsers that support it */
+@supports (animation-timeline: view()) {
+  .sd-section > * {
+    animation: sd-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Less motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .sd-hero > img,
+  .sd-hero-text,
+  .sd-section > * {
+    animation: none;
+  }
+}
