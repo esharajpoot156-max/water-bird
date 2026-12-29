@@ -1,0 +1,172 @@
+/* Styles for the About section */
+
+.about-block {
+  overflow: hidden;
+  padding-top: 5rem;
+  background: radial-gradient(circle at 10% 20%, #d8effc, #ffffff 55%);
+}
+
+.about-block-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 3rem;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+
+/* Area holding the liquid shapes */
+.about-visual {
+  position: relative;
+  min-height: 440px;
+}
+
+.blob {
+  position: absolute;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1282c4, #0b2a4a);
+  box-shadow: 0 20px 40px rgba(11, 42, 74, 0.2);
+  animation: morph 8s ease-in-out infinite;
+}
+
+.blob img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blob-big {
+  top: 0;
+  left: 0;
+  width: 75%;
+  height: 340px;
+}
+
+.blob-small {
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  height: 230px;
+  border: 8px solid #ffffff;
+  animation-delay: -4s;
+}
+
+/* The shape keeps changing like liquid */
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+/* Floating "2007" badge */
+.about-badge {
+  position: absolute;
+  left: 8%;
+  bottom: 20px;
+  display: grid;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(11, 42, 74, 0.2);
+  animation: bob 4s ease-in-out infinite;
+}
+
+.about-badge strong {
+  font-size: 2rem;
+  color: #0c669c;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-14px); }
+}
+
+.about-tag {
+  color: #0c669c;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Highlight cards */
+.about-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.about-points li {
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d5e5ee;
+  border-left: 4px solid #1282c4;
+  border-radius: 12px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.about-points li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(11, 42, 74, 0.15);
+}
+
+.about-points h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+}
+
+/* Moving strip of service names */
+.ticker {
+  overflow: hidden;
+  padding: 1rem 0;
+  background: #0b2a4a;
+  color: #ffffff;
+}
+
+.ticker div {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+
+.ticker span {
+  padding-right: 3rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ticker span::after {
+  content: '●';
+  margin-left: 3rem;
+  color: #1282c4;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* Smaller shapes on phones */
+@media (max-width: 500px) {
+  .about-visual {
+    min-height: 340px;
+  }
+
+  .blob-big {
+    height: 260px;
+  }
+
+  .blob-small {
+    height: 170px;
+  }
+}
+
+/* Less motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .about-badge,
+  .ticker div {
+    animation: none;
+  }
+
+  .blob {
+    border-radius: 40% 60% 60% 40%;
+  }
+}

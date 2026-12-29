@@ -1,0 +1,281 @@
+/* Styles and animations for the service pages */
+
+/* Banner */
+.service-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 9rem;
+  background: linear-gradient(160deg, #0b2a4a, #0c669c 70%, #1282c4);
+  color: #ffffff;
+  text-align: center;
+}
+
+.service-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.service-hero h1 {
+  color: #ffffff;
+}
+
+.breadcrumb a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Banner text rises one item at a time */
+.service-hero-content > * {
+  animation: rise-in 0.8s ease both;
+}
+
+.service-hero-content > :nth-child(2) { animation-delay: 0.15s; }
+.service-hero-content > :nth-child(3) { animation-delay: 0.3s; }
+.service-hero-content > :nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(30px); }
+}
+
+/* Moving waves */
+.waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 90px;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  fill: #ffffff;
+  animation: wave-move 8s linear infinite;
+}
+
+.wave-back {
+  opacity: 0.35;
+  animation: wave-move 14s linear infinite reverse;
+}
+
+@keyframes wave-move {
+  to { transform: translateX(-50%); }
+}
+
+/* Rising bubbles */
+.bubbles span {
+  position: absolute;
+  bottom: -40px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  animation: bubble 9s ease-in infinite;
+}
+
+.bubbles span:nth-child(1) { left: 5%; }
+.bubbles span:nth-child(2) { left: 14%; width: 30px; height: 30px; animation-delay: 2s; }
+.bubbles span:nth-child(3) { left: 24%; animation-delay: 4s; }
+.bubbles span:nth-child(4) { left: 35%; animation-delay: 1s; }
+.bubbles span:nth-child(5) { left: 46%; animation-delay: 6s; }
+.bubbles span:nth-child(6) { left: 57%; width: 26px; height: 26px; animation-delay: 3s; }
+.bubbles span:nth-child(7) { left: 68%; animation-delay: 5s; }
+.bubbles span:nth-child(8) { left: 77%; width: 34px; height: 34px; animation-delay: 1.5s; }
+.bubbles span:nth-child(9) { left: 87%; animation-delay: 4.5s; }
+.bubbles span:nth-child(10) { left: 94%; animation-delay: 2.5s; }
+
+@keyframes bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-450px); opacity: 0; }
+}
+
+/* Introduction and picture */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Liquid shape; stays blue if the image is missing */
+.overview-picture {
+  height: 340px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1282c4, #0b2a4a);
+  animation: liquid 8s ease-in-out infinite;
+}
+
+.overview-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes liquid {
+  0%, 100% { border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%; }
+  50% { border-radius: 60% 40% 45% 55% / 40% 60% 40% 60%; }
+}
+
+.center-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Card grids */
+.application-grid,
+.benefit-grid,
+.related-grid,
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.application-grid li,
+.benefit-grid li,
+.related-grid a,
+.why-list li {
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #d5e5ee;
+  border-radius: 16px;
+  text-align: center;
+  color: #0b2a4a;
+  font-weight: 600;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.application-grid li:hover,
+.benefit-grid li:hover,
+.related-grid a:hover,
+.why-list li:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(11, 42, 74, 0.18);
+}
+
+/* Water drop on application cards, tick on benefit cards */
+.application-grid li::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 1rem;
+  background: #1282c4;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+}
+
+.benefit-grid li::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: #0c669c;
+  color: #ffffff;
+}
+
+/* Process timeline with a drop for each step */
+.process-list {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Water flowing down the line */
+.process-list::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(#1282c4 0 20px, #d5e5ee 20px 40px);
+  animation: flow 1.5s linear infinite;
+}
+
+@keyframes flow {
+  to { background-position: 0 40px; }
+}
+
+.process-list li {
+  position: relative;
+  margin: 0 0 1rem 3rem;
+  padding: 1rem 1.25rem;
+  background: #eaf6fc;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #0b2a4a;
+}
+
+.process-list li::before {
+  content: '';
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  margin-top: -9px;
+  background: #0c669c;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+}
+
+/* Why choose us */
+.why {
+  text-align: center;
+}
+
+.why p {
+  max-width: 650px;
+  margin: 0 auto 2rem;
+}
+
+.related-grid h3 {
+  margin-bottom: 0.25rem;
+}
+
+.related-grid span {
+  font-weight: 400;
+}
+
+/* Final call-to-action */
+.service-cta {
+  padding: 4rem 0;
+  background: #0b2a4a;
+  color: #ffffff;
+  text-align: center;
+}
+
+.service-cta h2 {
+  color: #ffffff;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Less motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .service-hero-content > *,
+  .wave,
+  .overview-picture,
+  .process-list::before {
+    animation: none;
+  }
+
+  .bubbles {
+    display: none;
+  }
+}

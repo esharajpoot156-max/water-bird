@@ -1,0 +1,97 @@
+/* Styles for the Location section */
+
+/* Card on the left, map on the right */
+.location {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  min-height: 420px;
+}
+
+.location-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(160deg, var(--light), #d8effc);
+  text-align: center;
+  overflow-wrap: anywhere; /* keeps the long email inside */
+}
+
+.location-map {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+}
+
+/* Animated map pin */
+.pin-scene {
+  position: relative;
+  width: 100px;
+  height: 90px;
+  margin-bottom: 1rem;
+}
+
+/* Drop shape pointing downwards */
+.pin {
+  position: absolute;
+  left: 28px;
+  top: 14px;
+  width: 44px;
+  height: 44px;
+  background: var(--blue-dark);
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(45deg);
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+/* White dot in the middle of the pin */
+.pin::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  background: var(--white);
+  border-radius: 50%;
+}
+
+/* Ring spreading under the pin */
+.pin-ring {
+  position: absolute;
+  left: 15px;
+  bottom: 0;
+  width: 70px;
+  height: 22px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  animation: spread 1.6s ease-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-14px) rotate(45deg); }
+}
+
+@keyframes spread {
+  from { transform: scale(0.3); opacity: 1; }
+  to { transform: scale(1.3); opacity: 0; }
+}
+
+/* Map moves below the card on tablets and phones */
+@media (max-width: 800px) {
+  .location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .location-map {
+    min-height: 320px;
+  }
+}
+
+/* Less motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .pin-ring {
+    animation: none;
+  }
+}

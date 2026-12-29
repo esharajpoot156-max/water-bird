@@ -1,0 +1,43 @@
+/* Styles for the footer */
+
+.footer {
+  background: var(--navy);
+  color: #c9d8e8;
+  padding-top: 3.5rem;
+}
+
+/* Columns wrap automatically on smaller screens */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Headings are navy by default, so make them white here */
+.footer h3 {
+  color: var(--white);
+}
+
+.footer li {
+  margin-bottom: 0.4rem;
+}
+
+.footer a {
+  color: #c9d8e8;
+  overflow-wrap: anywhere; /* stops the long email overflowing */
+}
+
+.footer a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* Copyright line */
+.footer-bottom {
+  margin: 0;
+  padding: 1.25rem 4%;
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}

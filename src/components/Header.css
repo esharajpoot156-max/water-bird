@@ -1,0 +1,136 @@
+/* Styles for the header and navigation */
+
+/* Header stays at the top while scrolling */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+/* Text logo */
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+/* Navigation links */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* :not(.btn) keeps the WhatsApp button's own colours */
+.nav a:not(.btn),
+.dropdown-toggle {
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+}
+
+.nav a:not(.btn):hover,
+.nav a:not(.btn).active,
+.dropdown-toggle:hover {
+  color: var(--blue-dark);
+}
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Dropdown list, hidden by default */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 260px;
+  padding: 0.5rem 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.5rem 1.25rem;
+}
+
+.dropdown-menu a:hover {
+  background: var(--light);
+}
+
+/* Opens on click */
+.dropdown-menu.show {
+  display: block;
+}
+
+/* Also opens on hover on large screens */
+@media (min-width: 901px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+/* Menu button, hidden on large screens */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* Mobile and tablet layout */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 4%;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  /* Dropdown sits inside the menu instead of floating */
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,102 @@
+/* Styles for the sliding customer logos */
+
+.customers {
+  background: linear-gradient(var(--white), var(--light));
+}
+
+/* Heading on the left, slider on the right */
+.customers-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.customers-tag {
+  color: var(--blue-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Hides logos outside the box and fades both edges */
+.logo-slider {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* The moving row: two identical lists */
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: slide 60s linear infinite;
+}
+
+/* Pause when the mouse is over the logos */
+.logo-slider:hover .logo-track {
+  animation-play-state: paused;
+}
+
+.logo-track ul {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.75rem 1.25rem 0.75rem 0;
+}
+
+/* White card around each logo */
+.logo-card {
+  flex: 0 0 190px;
+  display: grid;
+  place-items: center;
+  height: 110px;
+  padding: 0.9rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(11, 42, 74, 0.06);
+  text-align: center;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.logo-card img {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+/* Moving by half equals one full list, so the loop is seamless */
+@keyframes slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Heading above the slider on small screens */
+@media (max-width: 800px) {
+  .customers-layout {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .logo-card {
+    flex-basis: 150px;
+    height: 90px;
+  }
+
+  .logo-card img {
+    max-height: 62px;
+  }
+}
+
+/* No sliding for users who prefer less motion: they can scroll instead */
+@media (prefers-reduced-motion: reduce) {
+  .logo-slider {
+    overflow-x: auto;
+  }
+
+  .logo-track {
+    animation: none;
+  }
+}
