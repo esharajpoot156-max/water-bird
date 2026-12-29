@@ -1,6 +1,6 @@
-/* Styles for the video hero slider */
+/* Styles for the image hero slider */
 
-/* Fills the screen below the header */
+/* Fills the screen */
 .hs {
   position: relative;
   display: flex;
@@ -8,16 +8,24 @@
   justify-content: flex-end;
   min-height: calc(100vh - 72px);
   overflow: hidden;
-  background: #0b2a4a; /* shows while the video loads */
+  background: #0b2a4a; /* shows while the image loads */
   color: #ffffff;
 }
 
-.hs-video {
+/* Slide image with fade and slow zoom */
+.hs-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: hs-zoom 9s ease-out forwards;
+}
+
+@keyframes hs-zoom {
+  from { opacity: 0.3; transform: scale(1); }
+  15% { opacity: 1; }
+  to { opacity: 1; transform: scale(1.1); }
 }
 
 /* Dark blue layer so the text stays readable */
@@ -110,12 +118,9 @@
   }
 }
 
-/* No movement or auto-sliding for users who prefer less motion */
+/* No zoom or auto-sliding for users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
-  .hs-video {
-    display: none;
-  }
-
+  .hs-image,
   .hs-content,
   .hs-tabs .active span {
     animation: none;

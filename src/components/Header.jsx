@@ -42,7 +42,7 @@ function Header() {
     <header className={clear ? 'header header-clear' : 'header'}>
       <div className="container header-inner">
         <Link to="/" className="logo" onClick={closeMenus}>
-          Water <span>Bird</span>
+          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Water Bird" />
         </Link>
 
         <button

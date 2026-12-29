@@ -182,3 +182,13 @@ main .hs {
     border-right: none;
   }
 }
+/* Logo size */
+.logo img {
+  height: 52px;
+  width: auto;
+}
+
+/* Makes the logo white over the Home video */
+.header-clear .logo img {
+  filter: brightness(0) invert(1);
+}
