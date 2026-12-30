@@ -1,12 +1,11 @@
 <?php
-// Receives the contact form and emails the enquiry
+// Receives the contact form and emails the enquiry through Brevo
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-// Settings
-$to    = 'waterbird_pk@yahoo.com';          // who receives enquiries
-$from  = 'noreply@deltatechbridge.com';     // create this mailbox in hPanel
-$limit = 5;                                 // max enquiries per IP per hour
+// Settings (the sender is set in brevo-config.php)
+$to    = 'esharajpoot156@gmail.com';          // who receives enquiries
+$limit = 50;                                 // max enquiries per IP per hour
 
 // Sends a JSON reply and stops
 function respond($code, $success) {
@@ -30,7 +29,7 @@ function field($data, $key) {
     return isset($data[$key]) && is_string($data[$key]) ? trim($data[$key]) : '';
 }
 
-// Removes line breaks to block header injection
+// Removes line breaks from single-line fields
 function oneLine($text) {
     return trim(preg_replace('/[\r\n\t]+/', ' ', $text));
 }
@@ -71,20 +70,35 @@ if ($handle) {
 $body = "Name: $name\nCompany: $company\nPhone: $phone\n"
       . "Email: $email\nService: $service\n\nMessage:\n$message\n";
 
-$headers = [
-    "From: Water Bird Website <$from>",
-    'Content-Type: text/plain; charset=UTF-8',
+// Load the secret key from outside the website folder
+$configFile = dirname(__DIR__, 2) . '/brevo-config.php';
+if (!is_file($configFile)) respond(500, false);
+$config = require $configFile;
+
+$mail = [
+    'sender'      => ['name' => 'Water Bird Website', 'email' => $config['sender']],
+    'to'          => [['email' => $to]],
+    'subject'     => 'New website enquiry',
+    'textContent' => $body,
 ];
 // Lets the client reply directly to the visitor
-if ($email !== '') $headers[] = "Reply-To: $email";
+if ($email !== '') $mail['replyTo'] = ['email' => $email];
 
-$sent = mail($to, 'New website enquiry', $body, implode("\r\n", $headers), "-f$from");
-//for testing:
-// if (PHP_SAPI === 'cli-server') {
-//     // Local testing: save the email in a file instead of sending it
-//     $sent = file_put_contents(__DIR__ . '/../test-mail.log', $body . "\n---\n", FILE_APPEND) !== false;
-// } else {
-//     // Live server: send the real email
-//     $sent = mail($to, 'New website enquiry', $body, implode("\r\n", $headers), "-f$from");
-// }
+// Send through Brevo's API
+$request = curl_init('https://api.brevo.com/v3/smtp/email');
+curl_setopt_array($request, [
+    CURLOPT_POST           => true,
+    CURLOPT_HTTPHEADER     => ['api-key: ' . $config['api_key'], 'Content-Type: application/json'],
+    CURLOPT_POSTFIELDS     => json_encode($mail),
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT        => 15,
+]);
+$response = curl_exec($request);
+$status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+
+// TEMPORARY: prints the reason in the PHP terminal
+error_log("Brevo status: $status | " . curl_error($request) . " | $response");
+
+// Brevo returns 201 when it accepts the email
+$sent = $status === 201;
 respond($sent ? 200 : 500, $sent);
