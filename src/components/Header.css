@@ -192,3 +192,10 @@ main .hs {
 .header-clear .logo img {
   filter: brightness(0) invert(1);
 }
+
+/* Lets the whole menu scroll when the phone browser bars are showing */
+@media (max-width: 900px) {
+  .nav {
+    max-height: calc(100dvh - 72px);
+  }
+}

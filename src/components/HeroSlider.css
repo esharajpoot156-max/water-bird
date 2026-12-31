@@ -126,3 +126,19 @@
     animation: none;
   }
 }
+
+/* Keeps the hero text below the transparent header */
+.hs-content {
+  padding-top: 6rem;
+}
+
+/* Keeps the tabs clear of the WhatsApp button */
+.hs-tabs {
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 1400px) {
+  .hs-tabs {
+    padding-bottom: 2rem;
+  }
+}

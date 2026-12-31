@@ -24,3 +24,14 @@
 .footer-bottom {
   padding-bottom: 5.5rem;
 }
+
+/* Smaller button on phones */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    width: 52px;
+    height: 52px;
+    font-size: 1.8rem;
+  }
+}
