@@ -1,121 +1,138 @@
-/* Styles for the Contact page */
+/* Apple × Lusion Contact page */
 .ct {
-  padding: 5rem 0;
+  padding: 5.5rem 0 3.5rem;
 }
 
-/* Heading and map beside the form */
 .ct-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 4rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3.5rem;
   align-items: start;
 }
 
 .ct-tag {
-  color: #0c669c;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #0077b6;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.ct h1 span {
-  color: #1282c4;
+.ct-intro h1 span {
+  color: #0077b6;
 }
 
 .ct-map {
   width: 100%;
-  height: 320px;
+  height: 360px;
   margin-top: 1.5rem;
-  border: 0;
-  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.08);
 }
 
-/* Underlined form */
 .ct-form {
-  display: grid;
-  gap: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2.4rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.08);
 }
 
 .ct-form input,
 .ct-form select,
 .ct-form textarea {
   width: 100%;
-  padding: 0.8rem 0;
+  padding: 0.88rem 1.05rem;
+  border: 1px solid rgba(0, 119, 182, 0.22);
+  border-radius: 12px;
+  background: #f2f9fd;
+  color: #072236;
   font: inherit;
-  color: var(--text);
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid var(--border);
-  border-radius: 0;
-  transition: border-color 0.3s;
 }
 
-.ct-form textarea {
-  resize: vertical;
+.ct-form input::placeholder,
+.ct-form textarea::placeholder {
+  color: #86868b;
 }
 
-.ct-form input:focus,
-.ct-form select:focus,
-.ct-form textarea:focus {
-  outline: none;
-  border-color: #1282c4;
-}
-
-.ct-form .btn {
-  justify-self: start;
-}
-
-.ct-form button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-/* Keeps the spam trap off screen */
-.ct-form .hp-field {
+.hp-field {
   position: absolute;
   left: -9999px;
   width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-.form-success,
-.form-error {
-  margin: 0;
+.form-success {
+  margin-bottom: 0;
+  color: #15803d;
   font-weight: 600;
 }
 
-.form-success { color: #1f7a45; }
-.form-error { color: #b42318; }
+.form-error {
+  margin-bottom: 0;
+  color: #b91c1c;
+  font-weight: 600;
+}
 
-/* Contact cards */
 .ct-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 1.5rem;
-  padding-bottom: 5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 5.5rem;
 }
 
 .ct-cards a {
-  display: grid;
-  gap: 0.5rem;
-  padding: 2rem;
-  background: var(--light);
-  border-bottom: 4px solid #1282c4;
-  border-radius: 14px;
-  overflow-wrap: anywhere;
-  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.75rem;
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 20px;
+  background: #ffffff;
+  color: #072236;
+  transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
 .ct-cards a:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+  border-color: #0077b6;
 }
 
 .ct-cards small {
-  color: #0c669c;
-  font-weight: 700;
-  text-transform: uppercase;
+  color: #0077b6;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .ct-cards strong {
-  color: #0b2a4a;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.12rem;
+}
+
+@media (max-width: 860px) {
+  .ct {
+    padding: 3.75rem 0 2.5rem;
+  }
+
+  .ct-grid,
+  .ct-cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ct-map {
+    height: 280px;
+  }
+
+  .ct-form {
+    padding: 1.5rem;
+  }
+
+  .ct-cards {
+    padding-bottom: 3.5rem;
+  }
 }

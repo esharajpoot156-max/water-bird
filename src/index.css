@@ -1,22 +1,25 @@
-/* Global styles for the Water Bird website */
+/* Crystal Water × Jolt-Inspired Editorial Design System for Water Bird */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap');
 
-/* Theme colours and sizes (change them here to update the whole site).
-   These are temporary until we match them to the logo */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
 :root {
-  --navy: #0b2a4a;
-  --blue: #1282c4;
-  --blue-dark: #0c669c;
-  --green: #2e9e5b;
+  --black: #0b2545;
+  --obsidian: #0d2f52;
+  --ocean: #0b3a63;
+  --gallery: #f2f9fd;
+  --mist: #e6f4fb;
   --white: #ffffff;
-  --light: #f3f8fc;
-  --text: #33465a;
-  --border: #dbe6ef;
-  --radius: 8px;
-  --shadow: 0 8px 24px rgba(11, 42, 74, 0.1);
+  --ink: #0b2545;
+  --ink-muted: #42607c;
+  --ink-light: #f0f9ff;
+  --ink-light-muted: #a6cadf;
+  --accent: #0077b6;
+  --accent-hover: #0096c7;
+  --aqua: #48cae4;
+  --line-dark: rgba(144, 224, 239, 0.18);
+  --line-light: rgba(11, 37, 69, 0.12);
+  --radius: 20px;
 }
 
-/* Reset default browser spacing */
 *,
 *::before,
 *::after {
@@ -27,26 +30,30 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--gallery);
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
-  color: var(--text);
-  background: var(--white);
-  line-height: 1.6;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--gallery);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* Headings */
 h1,
 h2,
 h3 {
-  color: var(--navy);
-  line-height: 1.25;
-  margin-bottom: 0.75rem;
+  font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.7rem;
+  text-wrap: balance;
 }
 
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
-h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); }
+h1 { font-size: clamp(2.8rem, 7vw, 6.2rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); }
 h3 { font-size: 1.25rem; }
 
 p {
@@ -54,15 +61,19 @@ p {
 }
 
 a {
-  color: var(--blue-dark);
+  color: var(--accent);
   text-decoration: none;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
 }
 
 ul {
   list-style: none;
 }
 
-/* Responsive images */
 img,
 iframe {
   max-width: 100%;
@@ -73,56 +84,77 @@ img {
   height: auto;
 }
 
-/* Centres content and limits its width */
 .container {
-  width: min(1200px, 92%);
+  width: min(1240px, 90%);
   margin: 0 auto;
 }
 
-/* Vertical spacing for page sections */
 .section {
-  padding: 4rem 0;
+  padding: 6rem 0;
 }
 
 .section-light {
-  background: var(--light);
+  background: var(--gallery);
+  color: var(--ink);
 }
 
-/* Buttons */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Apple-style razor-clean buttons */
 .btn {
-  display: inline-block;
-  padding: 0.8rem 1.6rem;
-  border: 2px solid transparent;
-  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
   font: inherit;
+  font-size: 0.96rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn-primary {
-  background: var(--blue-dark);
-  color: var(--white);
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: var(--navy);
+  background: var(--accent-hover);
+  color: #ffffff;
+  transform: scale(1.02);
 }
 
 .btn-outline {
-  border-color: var(--blue-dark);
-  color: var(--blue-dark);
-  background: var(--white);
+  border-color: rgba(0, 113, 227, 0.45);
+  color: var(--accent);
+  background: transparent;
 }
 
 .btn-outline:hover {
-  background: var(--blue-dark);
-  color: var(--white);
+  background: var(--accent);
+  color: #ffffff;
 }
 
-/* Visible outline for keyboard users */
 a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--green);
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d {
+    transition: none;
+    transform: none !important;
+  }
 }

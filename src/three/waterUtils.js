@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 // Cached software-WebGL detection based on the GPU renderer string (never UA)
 let cachedSoftwareGl = null
@@ -25,31 +24,6 @@ export function detectSoftwareGl() {
     cachedSoftwareGl = true
   }
   return cachedSoftwareGl
-}
-
-export function createStudioRenderer(container, { alpha = false, antialias = true } = {}) {
-  const isSoftwareGl = detectSoftwareGl()
-  const renderer = new THREE.WebGLRenderer({
-    antialias: antialias && !isSoftwareGl,
-    alpha,
-    powerPreference: 'high-performance',
-  })
-  renderer.outputColorSpace = THREE.SRGBColorSpace
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.15
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2))
-  renderer.shadowMap.enabled = !isSoftwareGl
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
-  container.appendChild(renderer.domElement)
-  return { renderer, isSoftwareGl }
-}
-
-export function applyRoomEnvironment(renderer, scene) {
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
-  scene.environment = envTex
-  pmrem.dispose()
-  return envTex
 }
 
 // Wait for GPU/CPU draw completion before scheduling next software-WebGL tick

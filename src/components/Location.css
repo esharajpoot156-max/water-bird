@@ -92,6 +92,14 @@
 }
 
 @media (max-width: 780px) {
+  .loc-ap {
+    padding: 4.2rem 0;
+  }
+
+  .loc-ap-map {
+    height: 300px;
+  }
+
   .loc-ap-strip {
     grid-template-columns: 1fr;
     gap: 0.75rem;

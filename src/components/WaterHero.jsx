@@ -58,11 +58,12 @@ function WaterHero() {
     setIsPlaying((prev) => !prev)
   }, [])
 
-  // GSAP coordinated entrance & subtle scroll parallax for left-side copy
+  // GSAP coordinated entrance & desktop-only scroll parallax for left-side copy
   useEffect(() => {
     const hero = heroRef.current
     if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    const mm = gsap.matchMedia()
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
       tl.from('.wb-eyebrow', { y: 18, opacity: 0, duration: 0.62 })
@@ -71,19 +72,24 @@ function WaterHero() {
         .from('.wb-actions .btn', { y: 14, opacity: 0, duration: 0.56, stagger: 0.08 }, '-=0.4')
         .from('.wb-showcase-hud', { y: 14, opacity: 0, duration: 0.6 }, '-=0.42')
 
-      gsap.to('.wb-copy-inner', {
-        y: -48,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
+      mm.add('(min-width: 961px)', () => {
+        gsap.to('.wb-copy-inner', {
+          y: -48,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        })
       })
     }, hero)
 
-    return () => ctx.revert()
+    return () => {
+      mm.revert()
+      ctx.revert()
+    }
   }, [])
 
   // Real-time Three.js WebGL fanned 7-object orbital carousel loop
@@ -197,14 +203,14 @@ function WaterHero() {
     const rayNdc = new THREE.Vector2()
     const pickTargets = slots.map((s) => s.model)
 
-    // Responsive framing so fanned trio dominates the right side on desktop & centers cleanly on mobile
+    // Responsive framing so fanned trio dominates the right side on desktop & centers inside its dedicated mobile stage
     const applySize = () => {
       const w = container.clientWidth || window.innerWidth || 1280
       const h = container.clientHeight || window.innerHeight || 720
       renderer.setSize(w, h, false)
       camera.aspect = w / h
 
-      const isDesktop = w >= 960
+      const isDesktop = (window.innerWidth || w) >= 961
       if (isDesktop) {
         camState.baseZ = w >= 1280 ? 11.8 : 12.8
         camState.baseY = 2.08
@@ -215,11 +221,12 @@ function WaterHero() {
         stageGroup.position.set(shiftX, -0.04, 0)
         stageGroup.scale.setScalar(w >= 1280 ? 0.98 : 0.88)
       } else {
-        camState.baseZ = w < 520 ? 14.4 : 13.0
-        camState.baseY = 2.4
-        camState.lookY = 1.68
-        stageGroup.position.set(0, -1.62, 0)
-        stageGroup.scale.setScalar(w < 520 ? 0.66 : 0.78)
+        const aspect = w / Math.max(h, 1)
+        camState.baseZ = aspect < 1.25 ? 9.6 : aspect < 1.65 ? 8.8 : 8.2
+        camState.baseY = 1.88
+        camState.lookY = 1.36
+        stageGroup.position.set(0, -0.04, 0)
+        stageGroup.scale.setScalar(w < 420 ? 0.88 : w < 640 ? 0.94 : 0.98)
       }
 
       const dist = camState.baseZ - backdrop.position.z

@@ -135,5 +135,36 @@
 
   .lx-wall-viewport {
     mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lx-clients {
+    padding-bottom: 4rem;
+  }
+
+  .lx-marquee {
+    padding: 1.4rem 0;
+  }
+
+  .lx-clients-head {
+    padding: 3rem 0 1.75rem;
+  }
+
+  .lx-row ul {
+    gap: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .lx-logo-tile {
+    width: 132px;
+    height: 70px;
+    padding: 0.7rem;
+    border-radius: 12px;
+  }
+
+  .lx-logo-tile img {
+    max-height: 40px;
   }
 }

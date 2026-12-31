@@ -91,7 +91,13 @@
 }
 
 @media (max-width: 560px) {
+  .footer-top {
+    padding: 2.8rem 0 2rem;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2.2rem 0;
   }
 }

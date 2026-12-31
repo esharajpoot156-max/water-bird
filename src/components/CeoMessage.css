@@ -88,13 +88,18 @@
 }
 
 @media (max-width: 880px) {
+  .ceo-ap {
+    padding: 4.5rem 0;
+  }
+
   .ceo-ap-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2.25rem;
   }
 
   .ceo-ap-frame {
-    max-width: 340px;
+    max-width: 320px;
+    margin: 0 auto;
   }
 }
 
