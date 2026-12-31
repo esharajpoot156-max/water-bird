@@ -1,97 +1,99 @@
-/* Styles for the Location section */
-
-/* Card on the left, map on the right */
-.location {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  min-height: 420px;
+/* Clean Marine Map & Direct Contact Strip */
+.loc-ap {
+  padding: 6.5rem 0;
+  background: #ffffff;
+  color: #072236;
 }
 
-.location-info {
+.loc-ap-head {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 1.5rem;
-  background: linear-gradient(160deg, var(--light), #d8effc);
-  text-align: center;
-  overflow-wrap: anywhere; /* keeps the long email inside */
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
-.location-map {
+.loc-ap-eyebrow {
+  margin-bottom: 0.4rem;
+  color: #0077b6;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.loc-ap-head h2 {
+  color: #072236;
+  margin-bottom: 0;
+}
+
+.loc-ap-map-wrap {
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  box-shadow: 0 28px 64px rgba(4, 37, 62, 0.09);
+}
+
+.loc-ap-map {
   width: 100%;
-  height: 100%;
-  min-height: 420px;
+  height: 440px;
   border: 0;
 }
 
-/* Animated map pin */
-.pin-scene {
+.loc-ap-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(7, 34, 54, 0.1);
+}
+
+.loc-ap-strip a {
   position: relative;
-  width: 100px;
-  height: 90px;
-  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #072236;
+  padding: 0.8rem 0;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
 }
 
-/* Drop shape pointing downwards */
-.pin {
-  position: absolute;
-  left: 28px;
-  top: 14px;
-  width: 44px;
-  height: 44px;
-  background: var(--blue-dark);
-  border-radius: 50% 50% 0 50%;
-  transform: rotate(45deg);
-  animation: bounce 1.6s ease-in-out infinite;
-}
-
-/* White dot in the middle of the pin */
-.pin::after {
+.loc-ap-strip a::after {
   content: '';
   position: absolute;
-  inset: 14px;
-  background: var(--white);
-  border-radius: 50%;
-}
-
-/* Ring spreading under the pin */
-.pin-ring {
-  position: absolute;
-  left: 15px;
+  left: 0;
   bottom: 0;
-  width: 70px;
-  height: 22px;
-  border: 2px solid var(--blue);
-  border-radius: 50%;
-  animation: spread 1.6s ease-out infinite;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #0077b6, #00b4d8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0) rotate(45deg); }
-  50% { transform: translateY(-14px) rotate(45deg); }
+.loc-ap-strip a:hover {
+  color: #0077b6;
+  transform: translateX(4px);
 }
 
-@keyframes spread {
-  from { transform: scale(0.3); opacity: 1; }
-  to { transform: scale(1.3); opacity: 0; }
+.loc-ap-strip a:hover::after {
+  transform: scaleX(1);
 }
 
-/* Map moves below the card on tablets and phones */
-@media (max-width: 800px) {
-  .location {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .location-map {
-    min-height: 320px;
-  }
+.loc-ap-strip small {
+  color: #46667f;
+  font-size: 0.84rem;
+  font-weight: 500;
 }
 
-/* Less motion for users who prefer it */
-@media (prefers-reduced-motion: reduce) {
-  .pin,
-  .pin-ring {
-    animation: none;
+.loc-ap-strip strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .loc-ap-strip {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 }

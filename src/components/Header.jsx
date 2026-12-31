@@ -1,10 +1,9 @@
-// Header with a large grouped menu, transparent over the Home video
+// Ultra-minimal Apple-inspired top bar
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import services from '../data/services.js'
 import './Header.css'
 
-// Menu columns: a heading and the services under it
 const groups = [
   ['Water Treatment', [
     'boiler-water-treatment', 'cooling-water-treatment', 'drinking-water-treatment',
@@ -14,18 +13,16 @@ const groups = [
   ['Industrial & Building', ['water-proofing', 'coolants']],
 ]
 
-// True on large screens with a mouse
 const canHover = () => window.matchMedia('(hover: hover) and (min-width: 901px)').matches
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false) // mobile menu
-  const [megaOpen, setMegaOpen] = useState(false) // solutions panel
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 40)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [megaOpen, setMegaOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 30)
   const { pathname } = useLocation()
 
-  // Tracks whether the page has been scrolled
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -35,11 +32,10 @@ function Header() {
     setMegaOpen(false)
   }
 
-  // Transparent only at the top of the Home page
-  const clear = pathname === '/' && !scrolled && !menuOpen
+  const onBrightHero = pathname === '/' && !scrolled && !menuOpen
 
   return (
-    <header className={clear ? 'header header-clear' : 'header'}>
+    <header className={onBrightHero ? 'header header-light-hero' : 'header header-solid'}>
       <div className="container header-inner">
         <Link to="/" className="logo" onClick={closeMenus}>
           <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Water Bird" />
@@ -52,7 +48,7 @@ function Header() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          ☰
+          {menuOpen ? '✕' : '☰'}
         </button>
 
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
@@ -69,7 +65,7 @@ function Header() {
               aria-expanded={megaOpen}
               onClick={() => setMegaOpen(canHover() ? true : !megaOpen)}
             >
-              Industrial Solutions {megaOpen ? '▴' : '▾'}
+              Solutions {megaOpen ? '▴' : '▾'}
             </button>
 
             {megaOpen && (
@@ -88,9 +84,13 @@ function Header() {
             )}
           </div>
 
-          <NavLink to="/about-us" onClick={closeMenus}>About Us</NavLink>
-          <NavLink to="/contact-us" onClick={closeMenus}>Contact Us</NavLink>
+          <NavLink to="/about-us" onClick={closeMenus}>About</NavLink>
+          <NavLink to="/contact-us" onClick={closeMenus}>Contact</NavLink>
         </nav>
+
+        <Link to="/contact-us" className="header-cta" onClick={closeMenus}>
+          Get Quote
+        </Link>
       </div>
     </header>
   )

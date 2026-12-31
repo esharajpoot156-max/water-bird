@@ -7,7 +7,7 @@ import './SiteEffects.css'
 const targets = [
   '.section h2', '.section p', '.svc-heading', '.svc-card',
   '.application-grid li', '.benefit-grid li', '.related-grid a',
-  '.side-box', '.contact-form', '.ceo-message img', '.location-info',
+  '.side-box', '.contact-form', '.location-info',
 ].map((item) => `main ${item}`).join(',')
 
 function SiteEffects() {

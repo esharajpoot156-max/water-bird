@@ -1,35 +1,46 @@
-/* Styles for the Urdu Quality Policy section */
-
+/* Apple Gallery Urdu Quality Policy card */
 .quality {
-  max-width: 850px;
-  text-align: center;
-  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
-  line-height: 2.4; /* Nastaliq script needs more line space */
+  max-width: 920px;
+  padding: 3rem;
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 24px 56px rgba(4, 37, 62, 0.08);
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.35;
+  color: #072236;
 }
 
 .quality h2,
 .quality h3 {
-  line-height: 2;
-}
-
-.quality h2 {
-  color: #c0262c; /* red, like the poster heading */
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: #072236;
+  margin-bottom: 1rem;
 }
 
 .quality h3 {
-  color: var(--green);
+  color: #0077b6;
+  font-size: 1.25rem;
 }
 
-/* Policy points as cards */
+.quality ul {
+  margin: 1.25rem 0 1.75rem;
+  padding-right: 1.25rem;
+  list-style: disc;
+}
+
 .quality li {
-  margin-bottom: 1rem;
-  padding: 0.75rem 1.25rem;
-  background: var(--white);
-  border-right: 4px solid var(--green);
-  border-radius: var(--radius);
-  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
 }
 
 .quality-note {
-  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(0, 119, 182, 0.16);
+  color: #3a5a72;
+}
+
+@media (max-width: 640px) {
+  .quality {
+    padding: 1.75rem 1.4rem;
+  }
 }

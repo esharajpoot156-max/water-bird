@@ -1,147 +1,168 @@
-// Service explorer: a list on the left and a matching 3D object on the right
+// Apple × Lusion Interactive Photography & Motion Solutions Showcase
+// Replaces toy primitive 3D models with real high-res photography, curtain transitions,
+// subtle pointer 3D parallax, Ken Burns drift, and smooth editorial index navigation.
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import * as THREE from 'three'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import services from '../data/services.js'
 import './ServiceSection.css'
 
-// Which object each service shows
-const shapeFor = {
-  'boiler-water-treatment': 'tank', 'cooling-water-treatment': 'ring',
-  'swimming-pool-treatment': 'drop', 'drinking-water-treatment': 'drop',
-  'waste-water-treatment': 'ring', 'softening-plant': 'tank',
-  'water-proofing': 'drop', coolants: 'ring',
-  'ro-plant': 'tubes', 'dm-plant': 'tubes',
-}
-
-// Builds the four 3D objects
-function createObjects() {
-  const steel = new THREE.MeshStandardMaterial({ color: '#c9d6e2', metalness: 1, roughness: 0.25 })
-  const blue = new THREE.MeshStandardMaterial({ color: '#1282c4', metalness: 0.6, roughness: 0.2 })
-  const part = (group, geometry, material, x = 0, y = 0) => {
-    const mesh = new THREE.Mesh(geometry, material)
-    mesh.position.set(x, y, 0)
-    group.add(mesh)
-    return mesh
-  }
-
-  const tank = new THREE.Group()
-  part(tank, new THREE.CapsuleGeometry(1, 1.6, 12, 48), blue)
-  for (const y of [-0.8, 0, 0.8]) part(tank, new THREE.TorusGeometry(1.03, 0.07, 16, 64), steel, 0, y).rotation.x = Math.PI / 2
-
-  const tubes = new THREE.Group()
-  for (const y of [-1, 0, 1]) {
-    part(tubes, new THREE.CylinderGeometry(0.35, 0.35, 3, 32), blue, 0, y).rotation.z = Math.PI / 2
-    for (const x of [-1.6, 1.6]) part(tubes, new THREE.CylinderGeometry(0.42, 0.42, 0.25, 32), steel, x, y).rotation.z = Math.PI / 2
-  }
-
-  const drop = new THREE.Group()
-  const outline = Array.from({ length: 40 }, (_, i) => {
-    const u = (i / 39) * Math.PI
-    return new THREE.Vector2(1.6 * Math.sin(u) * Math.sin(u / 2), -1.8 * Math.cos(u))
-  }).map((p) => new THREE.Vector2(p.x, -p.y))
-  part(drop, new THREE.LatheGeometry(outline.reverse(), 64), blue)
-
-  const ring = new THREE.Group()
-  part(ring, new THREE.TorusKnotGeometry(1.1, 0.3, 180, 24), blue)
-  part(ring, new THREE.TorusGeometry(2, 0.08, 16, 96), steel)
-
-  return { tank, tubes, drop, ring }
-}
-
 function ServiceSection() {
-  const stageRef = useRef(null)
-  const shapeRef = useRef('tank') // read by the animation loop
   const [active, setActive] = useState(0)
+  const [imgFailed, setImgFailed] = useState({})
+  const stageRef = useRef(null)
   const service = services[active]
 
-  // Tells the 3D scene which object to show
+  // Pointer-reactive subtle 3D parallax inside the photo stage
+  const handleMove = (e) => {
+    const el = stageRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width - 0.5
+    const py = (e.clientY - rect.top) / rect.height - 0.5
+    el.style.setProperty('--rx', `${(-py * 5).toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${(px * 6).toFixed(2)}deg`)
+    el.style.setProperty('--tx', `${(-px * 18).toFixed(1)}px`)
+    el.style.setProperty('--ty', `${(-py * 14).toFixed(1)}px`)
+  }
+
+  const handleLeave = () => {
+    const el = stageRef.current
+    if (!el) return
+    el.style.setProperty('--rx', '0deg')
+    el.style.setProperty('--ry', '0deg')
+    el.style.setProperty('--tx', '0px')
+    el.style.setProperty('--ty', '0px')
+  }
+
+  // Smooth keyboard navigation across the 10 solutions
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      setActive((i) => (i + 1) % services.length)
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setActive((i) => (i - 1 + services.length) % services.length)
+    }
+  }
+
+  // Subtle entrance reveal when scrolling into section
+  const sectionRef = useRef(null)
+  const [inView, setInView] = useState(false)
   useEffect(() => {
-    shapeRef.current = shapeFor[service.slug]
-  }, [service])
-
-  useEffect(() => {
-    const stage = stageRef.current
-    let renderer
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    } catch {
-      return // the list still works without 3D
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
-    stage.appendChild(renderer.domElement)
-
-    const scene = new THREE.Scene()
-    const pmrem = new THREE.PMREMGenerator(renderer)
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50)
-    camera.position.z = 8
-
-    const objects = createObjects()
-    for (const object of Object.values(objects)) {
-      object.scale.setScalar(0)
-      scene.add(object)
-    }
-
-    let turn = 0
-    const move = (e) => { turn = (e.offsetX / stage.clientWidth - 0.5) * 3 }
-    stage.addEventListener('pointermove', move)
-
-    let frame
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const render = (ms) => {
-      const time = still ? 0 : ms / 1000
-      const { clientWidth: w, clientHeight: h } = stage
-      renderer.setSize(w, h, false)
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
-      // The chosen object grows while the others shrink away
-      for (const [name, object] of Object.entries(objects)) {
-        const size = name === shapeRef.current ? 1 : 0
-        object.scale.setScalar(object.scale.x + (size - object.scale.x) * 0.1)
-        object.visible = object.scale.x > 0.02
-        object.rotation.set(0.25, time * 0.5 + turn, 0)
-      }
-      const box = stage.getBoundingClientRect()
-      if (box.bottom > 0 && box.top < window.innerHeight) renderer.render(scene, camera)
-      frame = requestAnimationFrame(render)
-    }
-    frame = requestAnimationFrame(render)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      stage.removeEventListener('pointermove', move)
-      scene.traverse((object) => object.geometry?.dispose())
-      scene.environment.dispose()
-      pmrem.dispose()
-      renderer.dispose()
-      renderer.domElement.remove()
-    }
+    const node = sectionRef.current
+    if (!node) return
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          obs.disconnect()
+        }
+      },
+      { threshold: 0.12 }
+    )
+    obs.observe(node)
+    return () => obs.disconnect()
   }, [])
 
   return (
-    <section id="services" className="show">
-      <div className="container show-grid">
-        <div>
-          <h2>Explore our solutions</h2>
-          {services.map((item, index) => (
+    <section
+      id="services"
+      ref={sectionRef}
+      className={`sol${inView ? ' sol-visible' : ''}`}
+      onKeyDown={onKeyDown}
+    >
+      <div className="container">
+        <div className="sol-head">
+          <div>
+            <p className="sol-eyebrow">Industrial Solutions</p>
+            <h2>Explore the lineup.</h2>
+          </div>
+          <p className="sol-lead">
+            Ten specialized water treatment and engineering programs built for reliability, efficiency, and long equipment life.
+          </p>
+        </div>
+
+        <div className="sol-grid">
+          {/* Left editorial selector list */}
+          <div className="sol-list" role="tablist" aria-label="Water Bird solutions">
+            {services.map((item, idx) => (
+              <button
+                key={item.slug}
+                type="button"
+                role="tab"
+                aria-selected={idx === active}
+                className={idx === active ? 'sol-item active' : 'sol-item'}
+                onClick={() => setActive(idx)}
+                onMouseEnter={() => setActive(idx)}
+              >
+                <span className="sol-num">{String(idx + 1).padStart(2, '0')}</span>
+                <span className="sol-title">{item.title}</span>
+                <span className="sol-arrow" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Right real-photo Cinema Stage with curtain transition & parallax */}
+          <div
+            ref={stageRef}
+            className="sol-stage"
+            onPointerMove={handleMove}
+            onPointerLeave={handleLeave}
+          >
+            <div key={service.slug} className="sol-media">
+              {!imgFailed[service.slug] ? (
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  onError={() => setImgFailed((prev) => ({ ...prev, [service.slug]: true }))}
+                />
+              ) : (
+                <div className="sol-fallback" aria-hidden="true" />
+              )}
+              <div className="sol-scrim" aria-hidden="true" />
+
+              <div className="sol-copy">
+                <p className="sol-count">
+                  {String(active + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                </p>
+                <h3>{service.heading ?? service.title}</h3>
+                <p className="sol-desc">{service.subtitle ?? service.short}</p>
+
+                {service.benefits?.length > 0 && (
+                  <ul className="sol-benefits">
+                    {service.benefits.slice(0, 3).map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="sol-cta-row">
+                  <Link to={`/services/${service.slug}`} className="btn btn-primary">
+                    Explore Solution →
+                  </Link>
+                  <Link to="/contact-us" className="sol-quote-link">
+                    Request a Quote ›
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Crisp horizontal photo reel for instant browsing */}
+        <div className="sol-reel" aria-label="Quick solution switcher">
+          {services.map((item, idx) => (
             <button
               key={item.slug}
               type="button"
-              className={index === active ? 'active' : ''}
-              onMouseEnter={() => setActive(index)}
-              onClick={() => setActive(index)}
+              className={idx === active ? 'sol-thumb active' : 'sol-thumb'}
+              onClick={() => setActive(idx)}
+              aria-label={`View ${item.title}`}
             >
-              {item.title}
+              <img src={item.image} alt="" loading="lazy" />
+              <span>{item.title}</span>
             </button>
           ))}
-        </div>
-        <div className="show-panel">
-          <div ref={stageRef} className="show-3d" aria-hidden="true" />
-          <h3>{service.title}</h3>
-          <p>{service.short}</p>
-          <Link to={`/services/${service.slug}`} className="btn btn-primary">View Service →</Link>
         </div>
       </div>
     </section>

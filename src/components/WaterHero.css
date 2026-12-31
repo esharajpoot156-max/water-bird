@@ -1,60 +1,385 @@
-/* 3D water hero */
-.wd {
+/* Full-Bleed Sequential 3D Industrial Equipment Hero for Water Bird */
+.wb-hero {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: 100vh;
-  margin-top: -72px; /* sits behind the transparent header */
+  margin-top: -58px;
+  padding: 6.5rem 0 2.5rem;
+  background: linear-gradient(135deg, #f7fbff 0%, #ebf5fc 46%, #c6e1f4 100%);
+  color: #072236;
   overflow: hidden;
-  background: radial-gradient(circle at 70% 45%, #0e4a78, #04101f 65%);
-  color: #ffffff;
 }
 
-/* The 3D canvas fills the whole hero */
-.wd-stage,
-.wd-stage canvas {
+/* Full-bleed WebGL canvas covering the entire hero viewport */
+.wb-canvas-full,
+.wb-canvas-full canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
 }
 
-/* Large headline on top of the 3D scene */
-.wd-text {
-  position: relative;
-  z-index: 1;
-  animation: wd-rise 1.2s ease both;
+.wb-canvas-full {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.wd-text h1 {
-  margin-bottom: 2rem;
+.wb-canvas-full.is-dragging {
+  cursor: grabbing;
+}
+
+.wb-webgl-notice {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 0.65rem 1.1rem;
+  background: rgba(11, 37, 69, 0.92);
   color: #ffffff;
-  font-size: clamp(3rem, 9vw, 7.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
-.wd-text p {
-  color: #8fd3ff;
-  font-weight: 600;
-  letter-spacing: 2px;
+.wb-hero-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  pointer-events: none;
+}
+
+.wb-copy {
+  max-width: 495px;
+  pointer-events: auto;
+}
+
+.wb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  color: #0077b6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-@keyframes wd-rise {
-  from { opacity: 0; transform: translateY(60px); }
+.wb-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, #0b2545, #0096c7);
 }
 
-/* Phones: text sits below the sphere */
-@media (max-width: 800px) {
-  .wd {
-    align-items: flex-end;
-    padding-bottom: 6rem;
+.wb-heading {
+  margin-bottom: 1.35rem;
+  font-size: clamp(2.75rem, 5.1vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #062038;
+  text-wrap: balance;
+}
+
+.wb-heading-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.wb-heading-line {
+  display: inline-block;
+}
+
+.wb-heading-accent {
+  background: linear-gradient(135deg, #0b2545 0%, #0077b6 56%, #00a8d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wb-sub {
+  max-width: 42ch;
+  margin-bottom: 2.3rem;
+  color: #274864;
+  font-size: clamp(1.02rem, 1.38vw, 1.14rem);
+  font-weight: 500;
+  line-height: 1.62;
+}
+
+.wb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.wb-btn-primary {
+  background: #0b2545;
+  color: #ffffff;
+  border-color: #0b2545;
+  box-shadow: 0 14px 30px rgba(11, 37, 69, 0.2);
+}
+
+.wb-btn-primary:hover {
+  background: #0077b6;
+  border-color: #0077b6;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.wb-btn-secondary {
+  background: rgba(255, 255, 255, 0.88);
+  color: #0b2545;
+  border-color: rgba(11, 37, 69, 0.22);
+}
+
+.wb-btn-secondary:hover {
+  background: #ffffff;
+  color: #0077b6;
+  border-color: #0077b6;
+  transform: translateY(-2px);
+}
+
+/* Minimal bottom-right equipment carousel control bar (solid RGBA, no backdrop-filter over WebGL) */
+.wb-showcase-hud-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  margin-top: 1.2rem;
+}
+
+.wb-showcase-hud {
+  pointer-events: auto;
+  width: min(465px, 100%);
+  padding: 0.95rem 1.15rem;
+  background: rgba(250, 253, 255, 0.92);
+  border: 1px solid rgba(11, 37, 69, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(11, 37, 69, 0.08);
+}
+
+.wb-hud-meta {
+  margin-bottom: 0.72rem;
+}
+
+.wb-hud-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wb-hud-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #072236;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-hud-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0077b6;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wb-hud-sub {
+  margin: 0.18rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #3f607a;
+  line-height: 1.35;
+}
+
+.wb-hud-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.wb-hud-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+}
+
+.wb-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 37, 69, 0.18);
+  background: #ffffff;
+  color: #0b2545;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.wb-hud-btn:hover {
+  border-color: #0077b6;
+  color: #0077b6;
+  transform: translateY(-1px);
+}
+
+.wb-hud-btn:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: 2px;
+}
+
+.wb-hud-btn-play {
+  background: #0b2545;
+  border-color: #0b2545;
+  color: #ffffff;
+}
+
+.wb-hud-btn-play:hover {
+  background: #0077b6;
+  border-color: #0077b6;
+  color: #ffffff;
+}
+
+.wb-hud-selector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.32rem;
+  flex: 1;
+}
+
+.wb-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(11, 37, 69, 0.14);
+  background: #ffffff;
+  color: #2c4e6b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.wb-hud-chip:hover {
+  border-color: #0077b6;
+  color: #0077b6;
+  transform: translateY(-1px);
+}
+
+.wb-hud-chip.is-active {
+  background: #0b2545;
+  border-color: #0b2545;
+  color: #ffffff;
+}
+
+.wb-hud-chip:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .wb-hero {
+    justify-content: space-between;
+    min-height: 920px;
+    padding: 6.2rem 0 2rem;
+  }
+
+  .wb-hero-layout {
+    flex: 0 0 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .wb-copy {
+    max-width: 520px;
+  }
+
+  .wb-eyebrow {
+    justify-content: center;
+  }
+
+  .wb-eyebrow::before {
+    display: none;
+  }
+
+  .wb-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .wb-actions {
+    justify-content: center;
+  }
+
+  .wb-showcase-hud-wrap {
+    justify-content: center;
+    margin-top: auto;
+  }
+
+  .wb-showcase-hud {
+    width: min(440px, 100%);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wd-text {
-    animation: none;
+@media (max-width: 480px) {
+  .wb-hero {
+    min-height: 820px;
+  }
+
+  .wb-heading {
+    font-size: clamp(2.35rem, 11vw, 3rem);
+  }
+
+  .wb-showcase-hud {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .wb-hud-controls-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .wb-hud-selector {
+    justify-content: center;
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .wb-hud-chip {
+    width: 36px;
+    height: 36px;
+  }
+
+  .wb-hud-btn {
+    width: 44px;
+    height: 44px;
   }
 }

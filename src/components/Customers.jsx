@@ -1,8 +1,7 @@
-// Sliding row of customer logos
+// Lusion Kinetic Marquee + 3D Counter-Scrolling Client Gallery
 import { useState } from 'react'
 import './Customers.css'
 
-// [file name, company name]
 const customers = [
   ['al-rehman', 'Al Rehman Developers'], ['big-bird', 'Big Bird'],
   ['penta-square', 'Penta Square'], ['al-khair', 'Al-Khair Group'],
@@ -22,12 +21,13 @@ const customers = [
   ['sarwar', 'Sarwar'], ['elite', 'Elite'],
 ]
 
-// One logo card: shows the company name until the image is added
-function LogoCard({ file, name }) {
-  const [missing, setMissing] = useState(false)
+const rowA = customers.slice(0, 16)
+const rowB = customers.slice(16)
 
+function LogoTile({ file, name }) {
+  const [missing, setMissing] = useState(false)
   return (
-    <li className="logo-card">
+    <li className="lx-logo-tile">
       {missing ? (
         <span>{name}</span>
       ) : (
@@ -43,21 +43,36 @@ function LogoCard({ file, name }) {
 
 function Customers() {
   return (
-    <section className="section customers">
-      <div className="container customers-layout">
-        <div>
-          <p className="customers-tag">Trusted Partnerships</p>
-          <h2>Our Esteemed Customers</h2>
+    <section className="lx-clients">
+      {/* Lusion monumental kinetic marquee */}
+      <div className="lx-marquee" aria-hidden="true">
+        <div className="lx-marquee-track">
+          {[0, 1].map((i) => (
+            <span key={i}>
+              Pure water · Engineered precision · Water Bird · Zero compromise ·
+            </span>
+          ))}
         </div>
+      </div>
 
-        <div className="logo-slider">
-          <div className="logo-track">
-            {/* The list is repeated so the slide loops without a gap */}
+      <div className="container lx-clients-head">
+        <p className="lx-eyebrow">Trusted Partners</p>
+        <h2>Built for 32+ leading industries.</h2>
+      </div>
+
+      <div className="lx-wall-viewport">
+        <div className="lx-wall-plane">
+          <div className="lx-row lx-forward">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1}>
-                {customers.map(([file, name]) => (
-                  <LogoCard key={file} file={file} name={name} />
-                ))}
+                {rowA.map(([file, name]) => <LogoTile key={file} file={file} name={name} />)}
+              </ul>
+            ))}
+          </div>
+          <div className="lx-row lx-reverse">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {rowB.map(([file, name]) => <LogoTile key={file} file={file} name={name} />)}
               </ul>
             ))}
           </div>

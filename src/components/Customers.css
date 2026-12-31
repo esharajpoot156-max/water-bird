@@ -1,102 +1,139 @@
-/* Styles for the sliding customer logos */
-
-.customers {
-  background: linear-gradient(var(--white), var(--light));
-}
-
-/* Heading on the left, slider on the right */
-.customers-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-  gap: 2rem;
-  align-items: center;
-}
-
-.customers-tag {
-  color: var(--blue-dark);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-/* Hides logos outside the box and fades both edges */
-.logo-slider {
+/* Ocean Kinetic Marquee + Floating Client Gallery */
+.lx-clients {
+  padding-bottom: 6rem;
+  background: linear-gradient(180deg, #052b47 0%, #031e33 100%);
+  color: #f0f9ff;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
-/* The moving row: two identical lists */
-.logo-track {
+.lx-marquee {
+  padding: 2.2rem 0;
+  border-top: 1px solid rgba(144, 224, 239, 0.2);
+  border-bottom: 1px solid rgba(144, 224, 239, 0.2);
+  background: rgba(0, 119, 182, 0.14);
+  overflow: hidden;
+}
+
+.lx-marquee-track {
   display: flex;
   width: max-content;
-  animation: slide 60s linear infinite;
+  animation: lx-scroll 32s linear infinite;
 }
 
-/* Pause when the mouse is over the logos */
-.logo-slider:hover .logo-track {
+.lx-marquee-track span {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #d8f4fc;
+  white-space: nowrap;
+  padding-right: 1.8rem;
+}
+
+.lx-clients-head {
+  text-align: center;
+  padding: 4.5rem 0 2.5rem;
+}
+
+.lx-eyebrow {
+  margin-bottom: 0.45rem;
+  color: #48cae4;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lx-clients-head h2 {
+  color: #ffffff;
+  margin-bottom: 0;
+}
+
+.lx-wall-viewport {
+  perspective: 1400px;
+  padding: 1rem 0 2rem;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.lx-wall-plane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transform: rotateX(10deg);
+}
+
+.lx-row {
+  display: flex;
+  width: max-content;
+}
+
+.lx-forward {
+  animation: lx-scroll 42s linear infinite;
+}
+
+.lx-reverse {
+  animation: lx-scroll-rev 46s linear infinite;
+}
+
+.lx-wall-viewport:hover .lx-row {
   animation-play-state: paused;
 }
 
-.logo-track ul {
+.lx-row ul {
   display: flex;
   gap: 1.25rem;
-  padding: 0.75rem 1.25rem 0.75rem 0;
+  padding-right: 1.25rem;
 }
 
-/* White card around each logo */
-.logo-card {
-  flex: 0 0 190px;
-  display: grid;
-  place-items: center;
-  height: 110px;
-  padding: 0.9rem;
-  background: var(--white);
-  border: 1px solid var(--border);
+.lx-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 88px;
+  padding: 0.95rem;
   border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(11, 42, 74, 0.06);
-  text-align: center;
-  font-weight: 600;
-  color: var(--navy);
+  background: #f4fbff;
+  box-shadow: 0 18px 34px rgba(2, 22, 38, 0.36);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.logo-card img {
+.lx-logo-tile:hover {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.lx-logo-tile img {
   max-width: 100%;
-  max-height: 80px;
+  max-height: 52px;
   object-fit: contain;
 }
 
-/* Moving by half equals one full list, so the loop is seamless */
-@keyframes slide {
+.lx-logo-tile span {
+  color: #1d1d1f;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@keyframes lx-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-/* Heading above the slider on small screens */
-@media (max-width: 800px) {
-  .customers-layout {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: center;
-  }
-
-  .logo-card {
-    flex-basis: 150px;
-    height: 90px;
-  }
-
-  .logo-card img {
-    max-height: 62px;
-  }
+@keyframes lx-scroll-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
-/* No sliding for users who prefer less motion: they can scroll instead */
 @media (prefers-reduced-motion: reduce) {
-  .logo-slider {
-    overflow-x: auto;
+  .lx-marquee-track,
+  .lx-row {
+    animation: none;
   }
 
-  .logo-track {
-    animation: none;
+  .lx-wall-plane {
+    transform: none;
+  }
+
+  .lx-wall-viewport {
+    mask-image: none;
   }
 }

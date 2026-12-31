@@ -1,43 +1,108 @@
-/* Styles for the CEO message section */
+/* Fresh Coastal Ice-Blue Leadership Frame */
+.ceo-ap {
+  padding: 7rem 0;
+  background: linear-gradient(180deg, #eaf5fb 0%, #f5fbff 100%);
+  color: #072236;
+  border-top: 1px solid rgba(7, 34, 54, 0.08);
+}
 
-/* Photo and text side by side, stacked on small screens */
-.ceo-message {
+.ceo-ap-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 3rem;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 5rem;
   align-items: center;
-  max-width: 1000px;
 }
 
-.ceo-message img {
+.ceo-ap-frame {
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 119, 182, 0.16);
+  box-shadow: 0 32px 72px rgba(4, 37, 62, 0.14);
+}
+
+.ceo-ap-frame img {
   width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-  border-radius: 20px;
-  border-bottom: 6px solid var(--green);
-  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
-/* Quote with a large green quotation mark */
-.ceo-message blockquote {
-  margin: 1rem 0 1.5rem;
-  font-size: 1.1rem;
-  font-style: italic;
+.ceo-ap-eyebrow {
+  margin-bottom: 1rem;
+  color: #0077b6;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.ceo-message blockquote::before {
-  content: '“';
-  display: block;
-  height: 2.5rem;
-  font-size: 4.5rem;
-  line-height: 1;
-  color: var(--green);
+.ceo-ap-copy blockquote {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #072236;
+  margin: 0 0 1.5rem;
+  max-width: 24ch;
 }
 
-/* Name and designation */
-.ceo-name {
-  display: grid;
-  padding-left: 1rem;
-  border-left: 4px solid var(--green);
-  color: var(--navy);
+.ceo-ap-sub {
+  max-width: 50ch;
+  margin-bottom: 2.2rem;
+  color: #46667f;
+  font-size: 1.06rem;
+}
+
+.ceo-ap-sig {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(7, 34, 54, 0.14);
+}
+
+.ceo-ap-sig strong {
+  color: #072236;
+  font-size: 1.08rem;
+}
+
+.ceo-ap-sig span {
+  color: #46667f;
+  font-size: 0.9rem;
+}
+
+.ceo-ap-frame {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ceo-ap-copy {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s 0.14s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ceo-ap-visible .ceo-ap-frame,
+.ceo-ap-visible .ceo-ap-copy {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 880px) {
+  .ceo-ap-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .ceo-ap-frame {
+    max-width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceo-ap-frame,
+  .ceo-ap-copy {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

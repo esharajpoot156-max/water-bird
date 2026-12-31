@@ -7,8 +7,8 @@
   left: 0;
   z-index: 200;
   width: 100%;
-  height: 4px;
-  background: #1282c4;
+  height: 3px;
+  background: linear-gradient(90deg, #0077b6, #00b4d8, #90e0ef);
   transform-origin: left;
   scale: 0 1;
 }
@@ -17,13 +17,13 @@
 .click-ripple {
   position: fixed;
   z-index: 300;
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px; /* centres it on the pointer */
-  border: 2px solid #1282c4;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px; /* centres it on the pointer */
+  border: 1.5px solid rgba(0, 180, 216, 0.82);
   border-radius: 50%;
   pointer-events: none; /* never blocks clicks */
-  animation: click-spread 0.7s ease-out forwards;
+  animation: click-spread 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes click-spread {

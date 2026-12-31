@@ -1,29 +1,71 @@
-// About section: a photo expands to full screen while scrolling
-import { useEffect, useRef } from 'react'
+// Apple Keynote Scroll-Driven Showcase + Pro Bento Spec Grid
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Tilt3D from './Tilt3D.jsx'
 import './AboutSection.css'
 
-// Change this if you want a different photo
 const photo = `${import.meta.env.BASE_URL}images/about.jpg`
 
-function AboutSection() {
-  const sectionRef = useRef(null)
+function CountUp({ to, from = 0, suffix = '', duration = 1100 }) {
+  const ref = useRef(null)
+  const [val, setVal] = useState(to)
 
   useEffect(() => {
-    const section = sectionRef.current
-    // Users who prefer less motion see the full photo straight away
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      section.style.setProperty('--p', 1)
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVal(to)
       return
     }
-
-    // Saves scroll progress (0 to 1) as a CSS variable
-    const update = () => {
-      const box = section.getBoundingClientRect()
-      const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1)
-      section.style.setProperty('--p', progress)
+    let started = false
+    let rafId = 0
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || started) return
+        started = true
+        const startTime = performance.now()
+        const step = (now) => {
+          const t = Math.min((now - startTime) / duration, 1)
+          const eased = 1 - Math.pow(1 - t, 3)
+          setVal(Math.round(from + (to - from) * eased))
+          if (t < 1) rafId = requestAnimationFrame(step)
+        }
+        rafId = requestAnimationFrame(step)
+        obs.disconnect()
+      },
+      { threshold: 0.35 }
+    )
+    obs.observe(el)
+    return () => {
+      cancelAnimationFrame(rafId)
+      obs.disconnect()
     }
+  }, [to, from, duration])
 
+  return (
+    <strong ref={ref}>
+      {val}
+      {suffix}
+    </strong>
+  )
+}
+
+function AboutSection() {
+  const scrollRef = useRef(null)
+  const bentoRef = useRef(null)
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.style.setProperty('--p', '1')
+      return
+    }
+    const update = () => {
+      const rect = el.getBoundingClientRect()
+      const max = Math.max(rect.height - window.innerHeight, 1)
+      const p = Math.min(Math.max(-rect.top / max, 0), 1)
+      el.style.setProperty('--p', p.toFixed(4))
+    }
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
@@ -33,20 +75,67 @@ function AboutSection() {
     }
   }, [])
 
-  return (
-    <section ref={sectionRef} className="zoom">
-      {/* Stays on screen while the page scrolls */}
-      <div className="zoom-stage">
-        <h2 className="zoom-title">Built around water.</h2>
+  const handleBentoMove = (e) => {
+    const grid = bentoRef.current
+    if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cards = grid.querySelectorAll('.bento-card')
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(0)}px`)
+      card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(0)}px`)
+    })
+  }
 
-        <div className="zoom-frame">
-          <img src={photo} alt="Reverse osmosis water treatment plant" />
-          <div className="zoom-text">
-            <p>About Water Bird · Since 2007</p>
-            <h3>Water treatment and engineering for efficient, sustainable operations.</h3>
-            <Link to="/contact-us" className="btn btn-primary">Discuss Your Requirements →</Link>
+  return (
+    <section className="apple-story">
+      {/* Scroll-driven widescreen expansion */}
+      <div ref={scrollRef} className="apple-film">
+        <div className="apple-film-sticky">
+          <div className="apple-film-head">
+            <p className="apple-eyebrow">Precision Engineering</p>
+            <h2>Built for industry.<br />Designed to last.</h2>
+          </div>
+
+          <div className="apple-film-frame">
+            <img src={photo} alt="Reverse osmosis water treatment plant engineered by Water Bird" />
+            <div className="apple-film-overlay">
+              <p>From raw water diagnostics to full industrial plant commissioning, every system is engineered for clarity, efficiency, and long-term dependability.</p>
+              <Link to="/about-us" className="btn btn-primary">Our Story ›</Link>
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* Apple Pro Bento Spec Grid with cursor-tracking spotlight */}
+      <div ref={bentoRef} className="container apple-bento" onPointerMove={handleBentoMove}>
+        <Tilt3D className="bento-card bento-wide" maxTilt={4}>
+          <p className="bento-label">Reverse Osmosis &amp; Demineralization</p>
+          <h3>High-recovery membranes. Zero guesswork.</h3>
+          <p>Custom-engineered RO, DM, and softening skids tailored to your feedwater profile and daily flow requirements.</p>
+          <Link to="/services/ro-plant" className="bento-link">Explore RO Systems ›</Link>
+        </Tilt3D>
+
+        <Tilt3D className="bento-card bento-stat" maxTilt={5}>
+          <CountUp from={1990} to={2007} duration={1150} />
+          <span>Serving Pakistani industry</span>
+        </Tilt3D>
+
+        <Tilt3D className="bento-card bento-stat bento-accent" maxTilt={5}>
+          <CountUp from={0} to={10} duration={950} />
+          <span>Specialized water solutions</span>
+        </Tilt3D>
+
+        <Tilt3D className="bento-card bento-stat" maxTilt={5}>
+          <CountUp from={0} to={32} suffix="+" duration={1100} />
+          <span>Enterprise client partners</span>
+        </Tilt3D>
+
+        <Tilt3D className="bento-card bento-wide bento-slate" maxTilt={4}>
+          <p className="bento-label">Thermal &amp; Utility Care</p>
+          <h3>Boiler, cooling &amp; wastewater reliability.</h3>
+          <p>Protect heat exchangers, scale-sensitive boilers, and cooling towers with disciplined treatment programs.</p>
+          <Link to="/services/boiler-water-treatment" className="bento-link">View Treatment ›</Link>
+        </Tilt3D>
       </div>
     </section>
   )
