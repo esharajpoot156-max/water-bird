@@ -1,7 +1,7 @@
 // Home page: 3D story, introduction, services, customers,
 // CEO message, location and enquiry section
 import { useEffect } from 'react'
-import HeroSlider from '../components/HeroSlider.jsx'
+import WaterHero from '../components/WaterHero.jsx'
 import Customers from '../components/Customers.jsx'
 import CeoMessage from '../components/CeoMessage.jsx'
 import Location from '../components/Location.jsx'
@@ -18,7 +18,7 @@ function Home() {
   return (
     <>
       {/* Video hero */}
-      <HeroSlider/>
+      <WaterHero/>
 
       {/* Company introduction */}
       <AboutSection />

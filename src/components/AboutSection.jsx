@@ -1,69 +1,51 @@
-// About section for Home and About pages: moving water shapes, text and highlights
-// DRAFT TEXT: to be approved by Water Bird
+// About section: a photo expands to full screen while scrolling
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import services from '../data/services.js'
 import './AboutSection.css'
 
-// Short points built from confirmed themes
-const highlights = [
-  ['Water Treatment', 'Boiler, cooling, drinking, pool and waste water.'],
-  ['Plants & Systems', 'Softening, R.O and D.M plants.'],
-  ['Quality & Reliability', 'Committed to quality and customer trust.'],
-  ['Sustainability', 'Helping save water and protect the environment.'],
-]
-
-// Path of a service image in the public folder
-const image = (slug) => `${import.meta.env.BASE_URL}images/services/${slug}.jpg`
-
-// Hides a missing image so the blue shape remains
-const hide = (e) => { e.currentTarget.style.display = 'none' }
+// Change this if you want a different photo
+const photo = `${import.meta.env.BASE_URL}images/about.jpg`
 
 function AboutSection() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    // Users who prefer less motion see the full photo straight away
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.style.setProperty('--p', 1)
+      return
+    }
+
+    // Saves scroll progress (0 to 1) as a CSS variable
+    const update = () => {
+      const box = section.getBoundingClientRect()
+      const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1)
+      section.style.setProperty('--p', progress)
+    }
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   return (
-    <section className="about-block">
-      <div className="container about-block-grid">
-        {/* Two liquid-shaped pictures and a floating badge */}
-        <div className="about-visual">
-          <div className="blob blob-big">
-            <img src={image('ro-plant')} alt="" onError={hide} />
+    <section ref={sectionRef} className="zoom">
+      {/* Stays on screen while the page scrolls */}
+      <div className="zoom-stage">
+        <h2 className="zoom-title">Built around water.</h2>
+
+        <div className="zoom-frame">
+          <img src={photo} alt="Reverse osmosis water treatment plant" />
+          <div className="zoom-text">
+            <p>About Water Bird · Since 2007</p>
+            <h3>Water treatment and engineering for efficient, sustainable operations.</h3>
+            <Link to="/contact-us" className="btn btn-primary">Discuss Your Requirements →</Link>
           </div>
-          <div className="blob blob-small">
-            <img src={image('drinking-water-treatment')} alt="" onError={hide} />
-          </div>
-          <div className="about-badge">
-            <strong>2007</strong>
-            <span>Established</span>
-          </div>
-        </div>
-
-        <div>
-          <p className="about-tag">About Water Bird</p>
-          <h2>Water Treatment &amp; Engineering since 2007</h2>
-          <p>
-            Water Bird is a water treatment and engineering company with {services.length} service
-            areas. Our focus is to deliver reliable and sustainable solutions that help industries
-            operate efficiently, save water and protect the environment.
-          </p>
-
-          <ul className="about-points">
-            {highlights.map(([title, text]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-
-          <Link to="/contact-us" className="btn btn-primary">Discuss Your Requirements</Link>
-        </div>
-      </div>
-
-      {/* Scrolling strip with all service names, repeated for a seamless loop */}
-      <div className="ticker" aria-hidden="true">
-        <div>
-          {[...services, ...services].map((item, index) => (
-            <span key={index}>{item.title}</span>
-          ))}
         </div>
       </div>
     </section>

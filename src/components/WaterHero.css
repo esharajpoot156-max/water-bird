@@ -1,0 +1,60 @@
+/* 3D water hero */
+.wd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  margin-top: -72px; /* sits behind the transparent header */
+  overflow: hidden;
+  background: radial-gradient(circle at 70% 45%, #0e4a78, #04101f 65%);
+  color: #ffffff;
+}
+
+/* The 3D canvas fills the whole hero */
+.wd-stage,
+.wd-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Large headline on top of the 3D scene */
+.wd-text {
+  position: relative;
+  z-index: 1;
+  animation: wd-rise 1.2s ease both;
+}
+
+.wd-text h1 {
+  margin-bottom: 2rem;
+  color: #ffffff;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.wd-text p {
+  color: #8fd3ff;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes wd-rise {
+  from { opacity: 0; transform: translateY(60px); }
+}
+
+/* Phones: text sits below the sphere */
+@media (max-width: 800px) {
+  .wd {
+    align-items: flex-end;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-text {
+    animation: none;
+  }
+}
