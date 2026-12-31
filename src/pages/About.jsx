@@ -1,7 +1,6 @@
 // About Us: intro images, mission and vision, values, service panels, CEO and policy
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import CeoMessage from '../components/CeoMessage.jsx'
 import QualityPolicy from '../components/QualityPolicy.jsx'
 import './About.css'
 
@@ -120,7 +119,6 @@ function About() {
         ))}
       </section>
 
-      <CeoMessage />
       <QualityPolicy />
     </>
   )

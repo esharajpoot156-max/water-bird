@@ -21,12 +21,26 @@ function Contact() {
     document.title = 'Contact Us | Water Bird'
   }, [])
 
+  // WhatsApp link with the enquiry already typed in
+  const [whatsappLink, setWhatsappLink] = useState('')
+
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
   // Sends the enquiry to contact.php
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
+
+    const text = [
+      'New website enquiry',
+      `Name: ${form.name}`,
+      `Company: ${form.company || '-'}`,
+      `Phone: ${form.phone}`,
+      `Email: ${form.email || '-'}`,
+      `Service: ${form.service || '-'}`,
+      `Message: ${form.message}`,
+    ].join('\n')
+    setWhatsappLink(`https://wa.me/923334373687?text=${encodeURIComponent(text)}`)
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}contact.php`, {
         method: 'POST',
@@ -101,7 +115,12 @@ function Contact() {
               {status === 'sending' ? 'Sending...' : 'Get In Touch ➤'}
             </button>
             {status === 'success' && <p className="form-success" role="status">Thank you. Your enquiry has been sent.</p>}
-            {status === 'error' && <p className="form-error" role="alert">Message not sent. Please call or WhatsApp us.</p>}
+            {status === 'error' && <p className="form-error" role="alert">Email not sent. Please send it on WhatsApp.</p>}
+            {(status === 'success' || status === 'error') && (
+              <a href={whatsappLink} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                {status === 'success' ? 'Also send on WhatsApp' : 'Send on WhatsApp'}
+              </a>
+            )}
           </form>
         </div>
       </section>

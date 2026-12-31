@@ -1,0 +1,26 @@
+/* Fixed to the bottom right corner */
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  font-size: 2.1rem;
+  background: #25d366;
+  color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* Room so the button doesn't cover the copyright line */
+.footer-bottom {
+  padding-bottom: 5.5rem;
+}

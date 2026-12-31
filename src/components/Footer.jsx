@@ -1,7 +1,16 @@
 // Footer: company summary, quick links, service links and contact details
 import { Link } from 'react-router-dom'
+import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa6'
 import services from '../data/services.js'
 import './Footer.css'
+
+// TODO: add the client's page links. An icon stays unclickable until its link is added
+const socials = [
+  ['Facebook', FaFacebookF, ''],
+  ['Instagram', FaInstagram, ''],
+  ['TikTok', FaTiktok, ''],
+  ['YouTube', FaYoutube, ''],
+]
 
 function Footer() {
   // Current year, so the copyright updates by itself
@@ -57,6 +66,21 @@ function Footer() {
             <li><a href="mailto:waterbird_pk@yahoo.com">waterbird_pk@yahoo.com</a></li>
           </ul>
         </div>
+      </div>
+
+      {/* Social media */}
+      <div className="container footer-social">
+        {socials.map(([name, Icon, url]) =>
+          url ? (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+              <Icon aria-hidden="true" />
+            </a>
+          ) : (
+            <span key={name} role="img" aria-label={name} title={name}>
+              <Icon aria-hidden="true" />
+            </span>
+          ),
+        )}
       </div>
 
       <p className="footer-bottom">© {year} Water Bird. All rights reserved.</p>
