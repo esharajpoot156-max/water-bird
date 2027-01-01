@@ -1,170 +1,363 @@
-/* Ocean Kinetic Marquee + Floating Client Gallery */
-.lx-clients {
-  padding-bottom: 6rem;
-  background: linear-gradient(180deg, #052b47 0%, #031e33 100%);
-  color: #f0f9ff;
+/* Curved Orbital Dome Partner Showcase */
+.cd-section {
+  position: relative;
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+  background: linear-gradient(180deg, #f1f8fd 0%, #f8fcff 46%, #eaf4fc 100%);
+  color: #07223a;
   overflow: hidden;
+  border-top: 1px solid rgba(7, 34, 58, 0.08);
 }
 
-.lx-marquee {
-  padding: 2.2rem 0;
-  border-top: 1px solid rgba(144, 224, 239, 0.2);
-  border-bottom: 1px solid rgba(144, 224, 239, 0.2);
-  background: rgba(0, 119, 182, 0.14);
-  overflow: hidden;
-}
-
-.lx-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: lx-scroll 32s linear infinite;
-}
-
-.lx-marquee-track span {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(2.2rem, 5.5vw, 4.8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #d8f4fc;
-  white-space: nowrap;
-  padding-right: 1.8rem;
-}
-
-.lx-clients-head {
+.cd-head {
+  position: relative;
+  z-index: 20;
   text-align: center;
-  padding: 4.5rem 0 2.5rem;
+  max-width: 680px;
+  margin: 0 auto clamp(0.75rem, 1.8vw, 1.4rem);
 }
 
-.lx-eyebrow {
-  margin-bottom: 0.45rem;
-  color: #48cae4;
-  font-size: 0.9rem;
-  font-weight: 600;
+.cd-head h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #06223b;
+  text-wrap: balance;
+  margin-bottom: 0.6rem;
 }
 
-.lx-clients-head h2 {
-  color: #ffffff;
-  margin-bottom: 0;
+.cd-head p {
+  margin: 0 auto;
+  max-width: 52ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
+  line-height: 1.58;
+  color: #3b5872;
 }
 
-.lx-wall-viewport {
-  perspective: 1400px;
-  padding: 1rem 0 2rem;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+/* Interactive curved stage */
+.cd-stage {
+  position: relative;
+  width: 100%;
+  height: 512px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-.lx-wall-plane {
+.cd-stage:active {
+  cursor: grabbing;
+}
+
+/* Giant curved deep-marine dome rising up behind lower half of logo wheel */
+.cd-dome {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 14%, rgba(14, 116, 178, 0.55) 0%, rgba(5, 44, 78, 0.96) 36%, #03172b 72%);
+  box-shadow:
+    0 -18px 60px rgba(4, 29, 52, 0.24),
+    inset 0 2px 0 rgba(125, 211, 252, 0.34);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cd-dome-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(125, 211, 252, 0.24);
+  pointer-events: none;
+}
+
+/* Curved SVG text locked to dome rotation */
+.cd-ring-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.cd-ring-text {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: rgba(125, 211, 252, 0.9);
+  text-transform: uppercase;
+}
+
+/* Orbital wheel layer above dome */
+.cd-wheel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.cd-card {
+  position: absolute;
+  left: 50%;
+  top: var(--cd-center-y, 194px);
+  width: 186px;
+  height: 132px;
+  padding: 0;
+  border: 1px solid rgba(6, 34, 59, 0.1);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 18px 40px rgba(4, 29, 52, 0.22),
+    0 2px 6px rgba(4, 29, 52, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  transform: rotateX(10deg);
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  opacity: 0;
+  visibility: hidden;
 }
 
-.lx-row {
-  display: flex;
-  width: max-content;
+.cd-card:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 4px;
 }
 
-.lx-forward {
-  animation: lx-scroll 42s linear infinite;
+.cd-card-cap {
+  display: block;
+  width: 100%;
+  height: 10px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #06385b 0%, #0ea5e9 52%, #06385b 100%);
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
 }
 
-.lx-reverse {
-  animation: lx-scroll-rev 46s linear infinite;
-}
-
-.lx-wall-viewport:hover .lx-row {
-  animation-play-state: paused;
-}
-
-.lx-row ul {
-  display: flex;
-  gap: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-.lx-logo-tile {
+.cd-card-body {
+  flex: 1;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 170px;
-  height: 88px;
-  padding: 0.95rem;
-  border-radius: 16px;
-  background: #f4fbff;
-  box-shadow: 0 18px 34px rgba(2, 22, 38, 0.36);
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0.85rem 1.05rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
 }
 
-.lx-logo-tile:hover {
-  transform: translateY(-6px) scale(1.06);
-}
-
-.lx-logo-tile img {
+.cd-card img {
   max-width: 100%;
-  max-height: 52px;
+  max-height: 76px;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  filter: grayscale(30%) contrast(1.03);
+  opacity: 0.88;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.lx-logo-tile span {
-  color: #1d1d1f;
-  font-size: 0.84rem;
+.cd-fallback {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.88rem;
   font-weight: 700;
+  color: #06223b;
   text-align: center;
+  line-height: 1.25;
 }
 
-@keyframes lx-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.cd-card.is-active {
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow:
+    0 28px 56px rgba(2, 22, 40, 0.38),
+    0 0 0 1px rgba(56, 189, 248, 0.35);
 }
 
-@keyframes lx-scroll-rev {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+.cd-card.is-active .cd-card-cap {
+  opacity: 1;
+}
+
+.cd-card.is-active img,
+.cd-card:hover img {
+  filter: grayscale(0%) contrast(1);
+  opacity: 1;
+}
+
+/* Bottom center active label + minimal prev/next controls inside dome */
+.cd-controls {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.35rem, 3.2vw, 2.35rem);
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(3, 23, 43, 0.74);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 12, 26, 0.35);
+}
+
+.cd-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background: rgba(14, 116, 178, 0.28);
+  color: #e0f2fe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.cd-arrow:hover {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.cd-arrow:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.cd-active-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 170px;
+  text-align: center;
+  padding: 0 0.25rem;
+}
+
+.cd-active-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cd-active-count {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  color: rgba(186, 230, 253, 0.78);
+  margin-top: 0.1rem;
+}
+
+/* Tablet */
+@media (max-width: 1180px) {
+  .cd-card {
+    width: 164px;
+    height: 118px;
+    border-radius: 16px;
+  }
+
+  .cd-card img {
+    max-height: 66px;
+  }
+
+  .cd-ring-text {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 860px) {
+  .cd-card {
+    width: 148px;
+    height: 108px;
+    border-radius: 14px;
+  }
+
+  .cd-card-cap {
+    height: 8px;
+  }
+
+  .cd-card img {
+    max-height: 58px;
+  }
+
+  .cd-ring-text {
+    font-size: 38px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .cd-section {
+    padding-top: 3rem;
+  }
+
+  .cd-head {
+    padding-inline: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cd-card {
+    width: 128px;
+    height: 94px;
+    border-radius: 13px;
+  }
+
+  .cd-card-cap {
+    height: 7px;
+  }
+
+  .cd-card-body {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .cd-card img {
+    max-height: 50px;
+  }
+
+  .cd-ring-text {
+    font-size: 42px;
+    letter-spacing: 0.1em;
+  }
+
+  .cd-controls {
+    bottom: 1.05rem;
+    gap: 0.65rem;
+    padding: 0.35rem 0.45rem;
+  }
+
+  .cd-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cd-active-meta {
+    min-width: 132px;
+  }
+
+  .cd-active-name {
+    font-size: 0.86rem;
+    max-width: 150px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lx-marquee-track,
-  .lx-row {
-    animation: none;
-  }
-
-  .lx-wall-plane {
-    transform: none;
-  }
-
-  .lx-wall-viewport {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .lx-clients {
-    padding-bottom: 4rem;
-  }
-
-  .lx-marquee {
-    padding: 1.4rem 0;
-  }
-
-  .lx-clients-head {
-    padding: 3rem 0 1.75rem;
-  }
-
-  .lx-row ul {
-    gap: 0.85rem;
-    padding-right: 0.85rem;
-  }
-
-  .lx-logo-tile {
-    width: 132px;
-    height: 70px;
-    padding: 0.7rem;
-    border-radius: 12px;
-  }
-
-  .lx-logo-tile img {
-    max-height: 40px;
+  .cd-card,
+  .cd-arrow {
+    transition: none;
   }
 }

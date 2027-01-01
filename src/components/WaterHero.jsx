@@ -58,6 +58,20 @@ function WaterHero() {
     setIsPlaying((prev) => !prev)
   }, [])
 
+  const handleExploreServices = useCallback((e) => {
+    const target = document.getElementById('services')
+    if (!target) return
+    e.preventDefault()
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || !controllerRef.current?.zoomPulse) {
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+      return
+    }
+    controllerRef.current.zoomPulse(() => {
+      target.scrollIntoView({ behavior: 'smooth' })
+    })
+  }, [])
+
   // GSAP coordinated entrance & desktop-only scroll parallax for left-side copy
   useEffect(() => {
     const hero = heroRef.current
@@ -121,8 +135,8 @@ function WaterHero() {
         isSoftwareGl
           ? 1
           : isCompact
-            ? Math.min(window.devicePixelRatio || 1, 1.4)
-            : Math.min(window.devicePixelRatio || 1, 2)
+            ? Math.min(window.devicePixelRatio || 1, 1.25)
+            : Math.min(window.devicePixelRatio || 1, 1.5),
       )
       container.appendChild(renderer.domElement)
     } catch (err) {
@@ -304,6 +318,18 @@ function WaterHero() {
       setPlaying: (playing) => {
         if (playing) dwellAccumMs = 0
       },
+      zoomPulse: (onDone) => {
+        if (orbitTween) orbitTween.kill()
+        orbitTween = gsap.timeline({
+          onComplete: () => {
+            orbitTween = null
+            camState.dollyOffset = 0
+          },
+        })
+        orbitTween.to(camState, { dollyOffset: -4.2, duration: 0.48, ease: 'power3.inOut' }, 0)
+        orbitTween.call(() => { if (onDone) onDone() }, null, 0.38)
+        orbitTween.to(camState, { dollyOffset: 0, duration: 0.62, ease: 'power3.out' }, 0.78)
+      },
     }
 
     // Entrance sweep: fan the entire carousel out gracefully on first load
@@ -442,6 +468,16 @@ function WaterHero() {
       const dt = Math.min((now - lastTime) / 1000, 0.08)
       lastTime = now
 
+      // Skip all 3D math, buffer uploads, and draw calls when offscreen or hidden
+      if (document.hidden || window.scrollY >= window.innerHeight * 1.3) {
+        if (isSoftwareGl) {
+          afterDraw(renderer, tick, registerTimer)
+        } else {
+          frameId = requestAnimationFrame(tick)
+        }
+        return
+      }
+
       if (!reducedMotion) {
         elapsed += dt
         pointer.x = THREE.MathUtils.damp(pointer.x, pointer.tx, 4.0, dt)
@@ -563,7 +599,7 @@ function WaterHero() {
             </p>
 
             <div className="wb-actions">
-              <a href="#services" className="btn wb-btn-primary">
+              <a href="#services" className="btn wb-btn-primary" onClick={handleExploreServices}>
                 Explore Our Services
               </a>
               <Link to="/contact-us" className="btn wb-btn-secondary">

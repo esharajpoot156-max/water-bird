@@ -1,4 +1,5 @@
 // Apple Retail Style Minimal Floating Map & Direct Contact Strip
+import AnimatedContent from './AnimatedContent.jsx'
 import './Location.css'
 
 const coordinates = '31.4630429,74.2366554'
@@ -7,7 +8,7 @@ function Location() {
   return (
     <section className="loc-ap">
       <div className="container">
-        <div className="loc-ap-head">
+        <AnimatedContent variant="slide" direction="up" distance={22} className="loc-ap-head">
           <div>
             <p className="loc-ap-eyebrow">Visit Us</p>
             <h2>Find Water Bird.</h2>
@@ -20,7 +21,7 @@ function Location() {
           >
             Get Directions ›
           </a>
-        </div>
+        </AnimatedContent>
 
         <div className="loc-ap-map-wrap">
           <iframe
@@ -33,7 +34,12 @@ function Location() {
           />
         </div>
 
-        <div className="loc-ap-strip">
+        <AnimatedContent
+          variant="tilt"
+          distance={24}
+          stagger={0.08}
+          className="loc-ap-strip"
+        >
           <a href="tel:+923334373687">
             <small>Phone</small>
             <strong>+92 333 4373687</strong>
@@ -46,7 +52,7 @@ function Location() {
             <small>Email</small>
             <strong>waterbird_pk@yahoo.com</strong>
           </a>
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   )

@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa6'
 import services from '../data/services.js'
+import AnimatedContent from './AnimatedContent.jsx'
 import './Footer.css'
 
 // TODO: add the client's page links. An icon stays unclickable until its link is added
@@ -19,12 +20,12 @@ function Footer() {
   return (
     <footer className="footer">
       {/* Enquiry strip above the columns */}
-      <div className="container footer-top">
+      <AnimatedContent variant="blur" direction="up" distance={28} className="container footer-top">
         <h2>Let’s talk about your water.</h2>
         <Link to="/contact-us" className="btn btn-primary">Get In Touch →</Link>
-      </div>
+      </AnimatedContent>
 
-      <div className="container footer-grid">
+      <AnimatedContent variant="slide" direction="up" distance={26} stagger={0.08} className="container footer-grid">
         {/* Company summary */}
         <div>
           <h3>Water Bird</h3>
@@ -66,10 +67,10 @@ function Footer() {
             <li><a href="mailto:waterbird_pk@yahoo.com">waterbird_pk@yahoo.com</a></li>
           </ul>
         </div>
-      </div>
+      </AnimatedContent>
 
       {/* Social media */}
-      <div className="container footer-social">
+      <AnimatedContent variant="zoom" blur distance={16} delay={0.1} className="container footer-social">
         {socials.map(([name, Icon, url]) =>
           url ? (
             <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
@@ -81,7 +82,7 @@ function Footer() {
             </span>
           ),
         )}
-      </div>
+      </AnimatedContent>
 
       <p className="footer-bottom">© {year} Water Bird. All rights reserved.</p>
     </footer>

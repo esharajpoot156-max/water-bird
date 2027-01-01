@@ -1,7 +1,7 @@
 // Scroll-driven pinned 3D Industrial Equipment Services Showcase
 // Inspired by the Frova scroll-scrubbed showcase, adapted to Water Bird's 10 treatment systems.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -21,16 +21,29 @@ const smoothstep = (edge0, edge1, x) => {
 }
 
 function ServiceSection() {
+  const navigate = useNavigate()
   const trackRef = useRef(null)
   const stickyRef = useRef(null)
   const canvasWrapRef = useRef(null)
   const progressBarRef = useRef(null)
   const watermarkRef = useRef(null)
   const cueRef = useRef(null)
+  const zoomVeilRef = useRef(null)
+  const triggerZoomRef = useRef(null)
 
   const [activeIdx, setActiveIdx] = useState(0)
   const [webglFailed, setWebglFailed] = useState(false)
   const activeIdxRef = useRef(0)
+
+  const handleExploreClick = useCallback((e, idx) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    if (triggerZoomRef.current) {
+      triggerZoomRef.current(idx)
+    } else {
+      navigate(`/services/${services[idx].slug}`)
+    }
+  }, [navigate])
 
   const jumpToService = useCallback((idx) => {
     const track = trackRef.current
@@ -71,11 +84,31 @@ function ServiceSection() {
       dragRotY: 0,
       dragTargetY: 0,
       dragging: false,
+      dragMoved: false,
+      downX: 0,
+      downY: 0,
       lastPointerX: 0,
       pointerX: 0,
       pointerY: 0,
       inView: true,
       contextLost: false,
+    }
+
+    const zoomState = {
+      active: false,
+      slug: null,
+      slotIdx: 0,
+      startMs: 0,
+      durationMs: 760,
+      navigated: false,
+      startCamX: 0,
+      startCamY: 0,
+      startCamZ: 9.4,
+      startScale: 1,
+      startRotY: 0,
+      startPosX: 0,
+      startPosY: 0,
+      startPosZ: 0,
     }
 
     const syncActiveDom = (progress) => {
@@ -138,7 +171,11 @@ function ServiceSection() {
       }
     }
 
-    const dprCap = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
+    const dprCap = isSoftwareGl
+      ? 1
+      : isCompact
+        ? Math.min(window.devicePixelRatio || 1, 1.25)
+        : Math.min(window.devicePixelRatio || 1, 1.5)
     renderer.setPixelRatio(dprCap)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -238,10 +275,42 @@ function ServiceSection() {
     )
     viewObs.observe(track)
 
-    // Subtle pointer parallax + drag-to-spin inspection on the 3D showcase
+    // Raycaster for hovering and clicking any visible 3D equipment model to zoom & open
+    const raycaster = new THREE.Raycaster()
+    const rayNdc = new THREE.Vector2()
+    const pickVisibleModels = (clientX, clientY) => {
+      const rect = canvas.getBoundingClientRect()
+      rayNdc.set(
+        ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+        1 - ((clientY - rect.top) / Math.max(1, rect.height)) * 2
+      )
+      raycaster.setFromCamera(rayNdc, camera)
+      const targets = []
+      for (let i = 0; i < slots.length; i++) {
+        if (slots[i].slot.visible && slots[i].slot.scale.x > 0.25) {
+          targets.push(slots[i].model)
+        }
+      }
+      if (!targets.length) return -1
+      const hits = raycaster.intersectObjects(targets, true)
+      if (!hits.length) return -1
+      let obj = hits[0].object
+      while (obj) {
+        if (obj.userData && typeof obj.userData.slug === 'string') {
+          return SLUGS.indexOf(obj.userData.slug)
+        }
+        obj = obj.parent
+      }
+      return -1
+    }
+
+    // Subtle pointer parallax + drag-to-spin inspection + click-to-zoom on 3D models
     const onPointerDown = (e) => {
-      if (e.target.closest('a, button')) return
+      if (zoomState.active || e.target.closest('a, button')) return
       scrollState.dragging = true
+      scrollState.dragMoved = false
+      scrollState.downX = e.clientX
+      scrollState.downY = e.clientY
       scrollState.lastPointerX = e.clientX
       sticky.classList.add('is-dragging')
     }
@@ -252,14 +321,29 @@ function ServiceSection() {
       scrollState.pointerY = clamp01((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1
       if (scrollState.dragging) {
         const dx = e.clientX - scrollState.lastPointerX
+        if (Math.hypot(e.clientX - scrollState.downX, e.clientY - scrollState.downY) > 8) {
+          scrollState.dragMoved = true
+        }
         scrollState.lastPointerX = e.clientX
         scrollState.dragTargetY += dx * 0.0085
+      } else if (!zoomState.active && scrollState.inView && !e.target.closest('a, button')) {
+        const hitIdx = pickVisibleModels(e.clientX, e.clientY)
+        sticky.classList.toggle('is-hover-model', hitIdx >= 0)
+      } else {
+        sticky.classList.remove('is-hover-model')
       }
     }
 
-    const onPointerUp = () => {
+    const onPointerUp = (e) => {
+      const wasTap = scrollState.dragging && !scrollState.dragMoved
       scrollState.dragging = false
       sticky.classList.remove('is-dragging')
+      if (wasTap && !zoomState.active && scrollState.inView && !e.target.closest('a, button')) {
+        const hitIdx = pickVisibleModels(e.clientX, e.clientY)
+        if (hitIdx >= 0 && triggerZoomRef.current) {
+          triggerZoomRef.current(hitIdx)
+        }
+      }
     }
 
     sticky.addEventListener('pointerdown', onPointerDown)
@@ -286,6 +370,46 @@ function ServiceSection() {
       return id
     }
     const clock = new THREE.Clock()
+
+    const worldFocus = new THREE.Vector3()
+    const startLook = new THREE.Vector3()
+    const curLook = new THREE.Vector3()
+
+    triggerZoomRef.current = (idx) => {
+      if (zoomState.active || disposed) return
+      const targetIdx = Math.max(0, Math.min(TOTAL - 1, idx))
+      const slug = services[targetIdx].slug
+      if (reducedMotion || scrollState.contextLost) {
+        navigate(`/services/${slug}`)
+        return
+      }
+      const entry = slots[targetIdx]
+      zoomState.active = true
+      zoomState.slug = slug
+      zoomState.slotIdx = targetIdx
+      zoomState.startMs = performance.now()
+      zoomState.navigated = false
+      zoomState.startCamX = camera.position.x
+      zoomState.startCamY = camera.position.y
+      zoomState.startCamZ = camera.position.z
+      zoomState.startScale = entry.slot.scale.x
+      zoomState.startRotY = entry.slot.rotation.y
+      zoomState.startPosX = entry.slot.position.x
+      zoomState.startPosY = entry.slot.position.y
+      zoomState.startPosZ = entry.slot.position.z
+      const isMobile = host.clientWidth <= 960
+      startLook.set(isMobile ? 0 : 0.72, isMobile ? 1.55 : 0.35, 0)
+      sticky.classList.remove('is-hover-model')
+      sticky.classList.add('is-zooming')
+
+      // Safety timeout so navigation always completes even if tab throttles rAF
+      registerTimer(window.setTimeout(() => {
+        if (!disposed && !zoomState.navigated) {
+          zoomState.navigated = true
+          navigate(`/services/${slug}`)
+        }
+      }, 1050))
+    }
 
     const applyFrame = (elapsed, dt) => {
       // Smoothly damp scroll progress for cinematic inertia forward and backward
@@ -415,6 +539,55 @@ function ServiceSection() {
       const shScale = 0.45 + maxPresence * 0.65
       shadow.scale.set(shScale, shScale, 1)
       if (shadow.material) shadow.material.opacity = 0.18 + maxPresence * 0.34
+
+      // Smooth cinematic zoom-in straight into the selected 3D model before opening its detail page
+      if (zoomState.active) {
+        const rawT = clamp01((performance.now() - zoomState.startMs) / zoomState.durationMs)
+        const easeZoom = rawT * rawT * rawT * (rawT * (rawT * 6 - 15) + 10)
+        const targetEntry = slots[zoomState.slotIdx]
+
+        for (let i = 0; i < slots.length; i++) {
+          if (i !== zoomState.slotIdx) {
+            slots[i].slot.scale.multiplyScalar(Math.max(0.01, 1 - rawT * 1.6))
+          }
+        }
+
+        targetEntry.slot.visible = true
+        targetEntry.slot.position.set(
+          THREE.MathUtils.lerp(zoomState.startPosX, 0, easeZoom),
+          THREE.MathUtils.lerp(zoomState.startPosY, 0, easeZoom),
+          THREE.MathUtils.lerp(zoomState.startPosZ, 1.15, easeZoom)
+        )
+        targetEntry.slot.rotation.set(
+          0,
+          THREE.MathUtils.lerp(zoomState.startRotY, targetEntry.baseRotY, easeZoom),
+          0
+        )
+        targetEntry.slot.scale.setScalar(
+          THREE.MathUtils.lerp(zoomState.startScale, Math.max(1.85, zoomState.startScale * 1.88), easeZoom)
+        )
+
+        targetEntry.slot.updateMatrixWorld(true)
+        targetEntry.slot.getWorldPosition(worldFocus)
+        worldFocus.y += 1.45 * stageGroup.scale.y
+
+        camera.position.set(
+          THREE.MathUtils.lerp(zoomState.startCamX, worldFocus.x, easeZoom * 0.96),
+          THREE.MathUtils.lerp(zoomState.startCamY, worldFocus.y + 0.08, easeZoom * 0.96),
+          THREE.MathUtils.lerp(zoomState.startCamZ, Math.max(2.35, zoomState.startCamZ * 0.28), easeZoom)
+        )
+        curLook.lerpVectors(startLook, worldFocus, easeZoom)
+        camera.lookAt(curLook)
+
+        if (zoomVeilRef.current) {
+          zoomVeilRef.current.style.opacity = smoothstep(0.76, 1.0, rawT).toFixed(3)
+        }
+
+        if (rawT >= 1 && !zoomState.navigated && !disposed) {
+          zoomState.navigated = true
+          navigate(`/services/${zoomState.slug}`)
+        }
+      }
     }
 
     // Initial synchronous frame so the scene never flashes blank
@@ -443,6 +616,7 @@ function ServiceSection() {
 
     return () => {
       disposed = true
+      triggerZoomRef.current = null
       cancelAnimationFrame(rafId)
       timers.forEach((id) => window.clearTimeout(id))
       timers.clear()
@@ -461,7 +635,7 @@ function ServiceSection() {
       renderer.dispose()
       if (canvas.parentNode === host) host.removeChild(canvas)
     }
-  }, [])
+  }, [navigate])
 
   const current = services[activeIdx]
   const meta = SERVICE_3D_META[current.slug] || {}
@@ -534,7 +708,11 @@ function ServiceSection() {
             )}
 
             <div className="svs-actions">
-              <Link to={`/services/${current.slug}`} className="svs-cta-primary">
+              <Link
+                to={`/services/${current.slug}`}
+                className="svs-cta-primary"
+                onClick={(e) => handleExploreClick(e, activeIdx)}
+              >
                 Explore Service
                 <span aria-hidden="true">→</span>
               </Link>
@@ -592,9 +770,12 @@ function ServiceSection() {
           </div>
 
           {!webglFailed && (
-            <p className="svs-drag-hint" aria-hidden="true">Drag to rotate</p>
+            <p className="svs-drag-hint" aria-hidden="true">Drag to rotate · Click to open</p>
           )}
         </div>
+
+        {/* Seamless zoom-in veil faded during click-to-open transition */}
+        <div ref={zoomVeilRef} className="svs-zoom-veil" aria-hidden="true" />
       </div>
     </section>
   )

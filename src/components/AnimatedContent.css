@@ -1,0 +1,65 @@
+/* AnimatedContent — fast GPU-composited scroll reveals */
+.ac-single {
+  opacity: 0;
+  transform:
+    perspective(1000px)
+    translate3d(var(--ac-x, 0px), var(--ac-y, 28px), 0)
+    rotateX(var(--ac-rx, 0deg))
+    rotateY(var(--ac-ry, 0deg))
+    scale(var(--ac-scale, 1));
+  transition:
+    opacity var(--ac-dur, 0.62s) var(--ac-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--ac-delay, 0s),
+    transform var(--ac-dur, 0.62s) var(--ac-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--ac-delay, 0s),
+    clip-path var(--ac-dur, 0.62s) var(--ac-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--ac-delay, 0s);
+}
+
+.ac-single.ac-has-wipe {
+  clip-path: var(--ac-clip, inset(100% 0% 0% 0%));
+}
+
+.ac-single.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ac-single.ac-has-wipe.is-visible {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+/* Staggered direct children */
+.ac-stagger > .ac-item {
+  opacity: 0;
+  transform:
+    perspective(1000px)
+    translate3d(var(--ac-x, 0px), var(--ac-y, 28px), 0)
+    rotateX(var(--ac-rx, 0deg))
+    rotateY(var(--ac-ry, 0deg))
+    scale(var(--ac-scale, 1));
+  transition:
+    opacity var(--ac-dur, 0.62s) var(--ac-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--ac-item-delay, 0s),
+    transform var(--ac-dur, 0.62s) var(--ac-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--ac-item-delay, 0s),
+    clip-path var(--ac-dur, 0.62s) var(--ac-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--ac-item-delay, 0s);
+}
+
+.ac-stagger.ac-has-wipe > .ac-item {
+  clip-path: var(--ac-clip, inset(100% 0% 0% 0%));
+}
+
+.ac-stagger.is-visible > .ac-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ac-stagger.ac-has-wipe.is-visible > .ac-item {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-single,
+  .ac-stagger > .ac-item {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

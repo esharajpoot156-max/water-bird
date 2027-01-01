@@ -1,113 +1,357 @@
-/* Fresh Coastal Ice-Blue Leadership Frame */
-.ceo-ap {
-  padding: 7rem 0;
-  background: linear-gradient(180deg, #eaf5fb 0%, #f5fbff 100%);
+/* Executive Animated Leadership Section */
+.ceo-section {
+  position: relative;
+  padding: clamp(5rem, 8.5vw, 7.75rem) 0;
+  background: linear-gradient(180deg, #f3f9fd 0%, #ffffff 60%, #f1f8fd 100%);
   color: #072236;
   border-top: 1px solid rgba(7, 34, 54, 0.08);
+  overflow: hidden;
 }
 
-.ceo-ap-grid {
+.ceo-layout {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
-  gap: 5rem;
+  grid-template-columns: minmax(270px, 395px) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
   align-items: center;
 }
 
-.ceo-ap-frame {
-  border-radius: 26px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 119, 182, 0.16);
-  box-shadow: 0 32px 72px rgba(4, 37, 62, 0.14);
+/* Portrait side */
+.ceo-media {
+  margin: 0;
 }
 
-.ceo-ap-frame img {
+.ceo-frame-wrap {
+  position: relative;
+  padding: 16px;
+}
+
+.ceo-ambient-ring {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 119, 182, 0.22);
+  pointer-events: none;
+  z-index: 0;
+  animation: ceo-orbit 46s linear infinite;
+}
+
+@keyframes ceo-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ceo-corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-color: #0077b6;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ceo-corner-tl {
+  top: 0;
+  left: 0;
+  border-width: 2.5px 0 0 2.5px;
+}
+
+.ceo-corner-br {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2.5px 2.5px 0;
+}
+
+.ceo-frame-inner {
+  position: relative;
+  z-index: 2;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 119, 182, 0.18);
+  background: #042138;
+  box-shadow: 0 28px 64px rgba(4, 37, 62, 0.16);
+}
+
+.ceo-portrait-img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center top;
+  will-change: transform;
 }
 
-.ceo-ap-eyebrow {
-  margin-bottom: 1rem;
-  color: #0077b6;
-  font-size: 0.9rem;
-  font-weight: 600;
+.ceo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(125, 211, 252, 0.14) 52%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  animation: ceo-sheen-sweep 7.5s ease-in-out infinite;
 }
 
-.ceo-ap-copy blockquote {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-  color: #072236;
-  margin: 0 0 1.5rem;
-  max-width: 24ch;
+@keyframes ceo-sheen-sweep {
+  0%, 72% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
 }
 
-.ceo-ap-sub {
-  max-width: 50ch;
-  margin-bottom: 2.2rem;
-  color: #46667f;
-  font-size: 1.06rem;
-}
-
-.ceo-ap-sig {
+.ceo-year-badge {
+  position: absolute;
+  right: -8px;
+  bottom: 34px;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding-top: 1.25rem;
+  align-items: center;
+  padding: 0.68rem 1.05rem;
+  border-radius: 12px;
+  background: #042138;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgba(2, 16, 30, 0.3);
+  animation: ceo-float-badge 4.4s ease-in-out infinite;
+}
+
+@keyframes ceo-float-badge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.ceo-year-badge span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.ceo-year-badge strong {
+  font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.ceo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding: 0.75rem 16px 0;
+  border-top: 1px solid rgba(7, 34, 54, 0.12);
+  font-size: 0.82rem;
+  color: #46667f;
+}
+
+.ceo-caption strong {
+  color: #072236;
+  font-weight: 700;
+}
+
+/* Editorial copy side */
+.ceo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  color: #0077b6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ceo-rule-draw {
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, #0077b6, #38bdf8);
+  will-change: transform;
+}
+
+.ceo-quotemark {
+  display: block;
+  font-family: 'Bricolage Grotesque', Georgia, serif;
+  font-size: 5.2rem;
+  line-height: 0.56;
+  color: rgba(0, 119, 182, 0.22);
+  margin-bottom: 0.35rem;
+}
+
+.ceo-quote {
+  font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  font-size: clamp(1.55rem, 2.85vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: #072236;
+  margin: 0 0 1.45rem;
+}
+
+.ceo-qline-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.ceo-qline-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.ceo-sub-text {
+  max-width: 52ch;
+  margin-bottom: 1.85rem;
+  color: #3f607a;
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.ceo-signature-block {
+  padding-top: 1.1rem;
   border-top: 1px solid rgba(7, 34, 54, 0.14);
 }
 
-.ceo-ap-sig strong {
-  color: #072236;
-  font-size: 1.08rem;
+.ceo-sig-svg {
+  display: block;
+  width: 204px;
+  height: 38px;
+  margin-bottom: 0.35rem;
 }
 
-.ceo-ap-sig span {
+.ceo-sig-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ceo-sig-meta strong {
+  color: #072236;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ceo-sig-meta span {
   color: #46667f;
   font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.ceo-ap-frame {
-  opacity: 0;
-  transform: translateY(28px) scale(0.96);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+/* 3-pillar leadership strip */
+.ceo-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.1rem;
 }
 
-.ceo-ap-copy {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s 0.14s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+.ceo-pillar {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ceo-ap-visible .ceo-ap-frame,
-.ceo-ap-visible .ceo-ap-copy {
-  opacity: 1;
-  transform: none;
+.ceo-pillar:hover {
+  transform: translateY(-3px);
 }
 
-@media (max-width: 880px) {
-  .ceo-ap {
-    padding: 4.5rem 0;
+.ceo-pillar-line {
+  display: block;
+  height: 2px;
+  width: 100%;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(90deg, #0077b6, rgba(56, 189, 248, 0.3));
+  will-change: transform;
+}
+
+.ceo-pillar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ceo-pillar-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0077b6;
+}
+
+.ceo-pillar-body strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #072236;
+}
+
+.ceo-pillar-body small {
+  font-size: 0.82rem;
+  color: #46667f;
+}
+
+@media (max-width: 900px) {
+  .ceo-section {
+    padding: 4.25rem 0;
   }
 
-  .ceo-ap-grid {
+  .ceo-layout {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 2.75rem;
   }
 
-  .ceo-ap-frame {
+  .ceo-media {
     max-width: 320px;
+    width: 100%;
     margin: 0 auto;
+  }
+
+  .ceo-ambient-ring {
+    inset: -12px;
+  }
+
+  .ceo-year-badge {
+    right: -2px;
+    bottom: 28px;
+    padding: 0.5rem 0.82rem;
+  }
+
+  .ceo-quotemark {
+    font-size: 3.8rem;
+  }
+
+  .ceo-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ceo-pillars {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ceo-ap-frame,
-  .ceo-ap-copy {
-    opacity: 1;
+  .ceo-ambient-ring,
+  .ceo-sheen,
+  .ceo-year-badge {
+    animation: none;
+  }
+
+  .ceo-sheen {
+    display: none;
+  }
+
+  .ceo-portrait-img,
+  .ceo-rule-draw,
+  .ceo-qline-inner,
+  .ceo-pillar-line {
     transform: none;
-    transition: none;
   }
 }

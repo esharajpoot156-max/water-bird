@@ -20,8 +20,10 @@ function SiteEffects() {
 
     document.querySelector('main')?.animate([{ opacity: 0 }, { opacity: 1 }], 500)
 
-    // Skip elements the About page already animates
-    const elements = [...document.querySelectorAll(targets)].filter((el) => !el.closest('.reveal'))
+    // Skip elements the About page or AnimatedContent already animates
+    const elements = [...document.querySelectorAll(targets)].filter(
+      (el) => !el.closest('.reveal') && !el.closest('.ac-wrap'),
+    )
 
     const observer = new IntersectionObserver((entries) => {
       entries
