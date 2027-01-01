@@ -135,55 +135,18 @@ function Customers() {
 
     let rafId = 0
     let lastTime = performance.now()
-    let inView = true
-    const hiddenFlags = new Uint8Array(TOTAL)
+    let inView = false
+    // Every .cd-card starts CSS-hidden (visibility: hidden), so initialize flags to 1
+    const hiddenFlags = new Uint8Array(TOTAL).fill(1)
 
-    const viewObs = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting
-        if (inView) {
-          lastTime = performance.now()
-          if (!rafId) rafId = requestAnimationFrame(renderFrame)
-        } else if (rafId) {
-          cancelAnimationFrame(rafId)
-          rafId = 0
-        }
-      },
-      { rootMargin: '220px 0px' },
-    )
-    viewObs.observe(stage)
-
-    const renderFrame = (now) => {
-      rafId = 0
-      if (!inView || document.hidden) return
-
-      const dt = Math.min((now - lastTime) / 1000, 0.05)
-      lastTime = now
-
+    const layoutWheel = (phase) => {
       const m = metricsRef.current
-
-      if (dragRef.current.active) {
-        // controlled directly by pointer move
-      } else if (targetPhaseRef.current !== null) {
-        const diff = targetPhaseRef.current - phaseRef.current
-        if (Math.abs(diff) < 0.003) {
-          phaseRef.current = targetPhaseRef.current
-          targetPhaseRef.current = null
-        } else {
-          phaseRef.current += diff * Math.min(1, dt * 7.5)
-        }
-      } else if (!reduceMotion && !hoveredRef.current) {
-        phaseRef.current += dt * AUTO_SPEED
-      }
-
-      const phase = phaseRef.current
       const centerIdx = ((Math.round(phase) % TOTAL) + TOTAL) % TOTAL
       if (centerIdx !== activeIdxRef.current) {
         activeIdxRef.current = centerIdx
         setActiveIndex(centerIdx)
       }
 
-      // Rotate the curved ring typography in exact sync with the rolling wheel
       if (ringRef.current) {
         const ringDeg = -(phase * m.stepDeg * 0.42) % 360
         ringRef.current.style.transform = `translate(-50%, -50%) rotate(${ringDeg.toFixed(2)}deg)`
@@ -233,11 +196,51 @@ function Customers() {
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
         el.classList.toggle('is-active', isCenter)
       }
+    }
 
+    // Paint frame 0 immediately so cards are NEVER blank when the section first appears
+    layoutWheel(phaseRef.current)
+
+    const renderFrame = (now) => {
+      rafId = 0
+      if (!inView || document.hidden) return
+
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+
+      if (dragRef.current.active) {
+        // controlled directly by pointer move
+      } else if (targetPhaseRef.current !== null) {
+        const diff = targetPhaseRef.current - phaseRef.current
+        if (Math.abs(diff) < 0.003) {
+          phaseRef.current = targetPhaseRef.current
+          targetPhaseRef.current = null
+        } else {
+          phaseRef.current += diff * Math.min(1, dt * 7.5)
+        }
+      } else if (!reduceMotion && !hoveredRef.current) {
+        phaseRef.current += dt * AUTO_SPEED
+      }
+
+      layoutWheel(phaseRef.current)
       rafId = requestAnimationFrame(renderFrame)
     }
 
-    rafId = requestAnimationFrame(renderFrame)
+    const viewObs = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting
+        if (inView) {
+          lastTime = performance.now()
+          layoutWheel(phaseRef.current)
+          if (!rafId) rafId = requestAnimationFrame(renderFrame)
+        } else if (rafId) {
+          cancelAnimationFrame(rafId)
+          rafId = 0
+        }
+      },
+      { rootMargin: '260px 0px' },
+    )
+    viewObs.observe(stage)
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId)
