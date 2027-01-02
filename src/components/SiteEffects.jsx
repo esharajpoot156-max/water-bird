@@ -1,6 +1,7 @@
 // Animations shared by every page
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { playButtonPop, unlockUiAudio } from '../utils/uiSound.js'
 import './SiteEffects.css'
 
 // Elements that slide up when they scroll into view
@@ -58,7 +59,17 @@ function SiteEffects() {
       barRef.current.style.scale = `${max > 0 ? window.scrollY / max : 0} 1`
     }
 
-    const ripple = (e) => {
+    const onPointerDown = (e) => {
+      unlockUiAudio()
+
+      const target = e.target
+      if (
+        target instanceof Element &&
+        target.closest('button, a.btn, a.header-cta, a.bento-link, .mega-toggle')
+      ) {
+        playButtonPop()
+      }
+
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       const drop = document.createElement('span')
       drop.className = 'click-ripple'
@@ -70,10 +81,10 @@ function SiteEffects() {
 
     progress()
     window.addEventListener('scroll', progress, { passive: true })
-    window.addEventListener('pointerdown', ripple)
+    window.addEventListener('pointerdown', onPointerDown)
     return () => {
       window.removeEventListener('scroll', progress)
-      window.removeEventListener('pointerdown', ripple)
+      window.removeEventListener('pointerdown', onPointerDown)
     }
   }, [pathname])
 

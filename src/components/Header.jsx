@@ -38,7 +38,8 @@ function Header() {
     <header className={onBrightHero ? 'header header-light-hero' : 'header header-solid'}>
       <div className="container header-inner">
         <Link to="/" className="logo" onClick={closeMenus}>
-          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Water Bird" />
+          {/* Small WebP copy of the logo, sized for the header */}
+          <img src={`${import.meta.env.BASE_URL}images/logo-header.webp`} alt="Water Bird" width="384" height="120" />
         </Link>
 
         <button

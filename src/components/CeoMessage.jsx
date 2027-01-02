@@ -126,7 +126,7 @@ function CeoMessage() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="ceo-section" aria-label="Message from the CEO">
+    <section id="ceo-message" ref={sectionRef} className="ceo-section" aria-label="Message from the CEO">
       <div className="container ceo-layout">
         {/* Left: Executive portrait with rotating ambient ring, parallax & shimmer sweep */}
         <figure className="ceo-media">
@@ -138,8 +138,12 @@ function CeoMessage() {
             <div className="ceo-frame-inner">
               <img
                 className="ceo-portrait-img"
-                src={`${import.meta.env.BASE_URL}images/ceo.jpg`}
+                src={`${import.meta.env.BASE_URL}images/ceo.webp`}
                 alt="Ch. Rafaqat Ali, Chief Executive Officer of Water Bird"
+                // Load only when the visitor gets near the photo
+                loading="lazy"
+                width="896"
+                height="1200"
                 onError={(e) => { e.currentTarget.style.display = 'none' }}
               />
               <span className="ceo-sheen" aria-hidden="true" />

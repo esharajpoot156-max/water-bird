@@ -5,7 +5,7 @@ import Tilt3D from './Tilt3D.jsx'
 import AnimatedContent from './AnimatedContent.jsx'
 import './AboutSection.css'
 
-const photo = `${import.meta.env.BASE_URL}images/about.jpg`
+const photo = `${import.meta.env.BASE_URL}images/about.webp`
 
 function CountUp({ to, from = 0, suffix = '', duration = 1100 }) {
   const ref = useRef(null)
@@ -113,7 +113,8 @@ function AboutSection() {
           </div>
 
           <div className="apple-film-frame">
-            <img src={photo} alt="Reverse osmosis water treatment plant engineered by Water Bird" />
+            {/* Lazy: this photo is below the first screen */}
+            <img src={photo} alt="Reverse osmosis water treatment plant engineered by Water Bird" loading="lazy" width="1121" height="624" />
             <div className="apple-film-overlay">
               <p>
                 From raw water diagnostics to full industrial plant commissioning, every system is engineered for clarity, efficiency, and long-term dependability.

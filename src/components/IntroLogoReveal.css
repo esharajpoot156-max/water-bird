@@ -1,0 +1,165 @@
+/* Intro logo reveal. Only transform and opacity are animated, so it stays light */
+.wb-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f7fc 65%, #e3eff9 100%);
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.wb-intro.is-exiting {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* Swan and name in one row */
+.wb-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* The swan starts in the centre, then moves left to make room for the name */
+.wb-mark {
+  position: relative;
+  width: clamp(72px, 20vw, 130px);
+  aspect-ratio: 1;
+  animation: wb-slide 0.6s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both;
+}
+
+.wb-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: wb-collapse 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.wb-disc {
+  fill: #ffffff;
+  filter: drop-shadow(0 8px 14px rgba(3, 56, 98, 0.18));
+}
+
+/* Three short arcs placed around the circle */
+.wb-arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 90 450;
+}
+
+.wb-arc.blue { stroke: #0284c7; }
+.wb-arc.green { stroke: #16a34a; stroke-dashoffset: -180; }
+.wb-arc.navy { stroke: #03457d; stroke-dashoffset: -360; }
+
+.wb-swan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: wb-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 0.65s both;
+}
+
+.wb-name {
+  display: flex;
+  gap: 0.28em;
+  font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  font-size: clamp(2rem, 8vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.wb-word.blue { color: #03457d; }
+.wb-word.green { color: #16a34a; }
+
+/* Each letter waits a little longer than the one before */
+.wb-letter {
+  display: inline-block;
+  animation: wb-letter-in 0.35s ease-out calc(1.35s + var(--i) * 0.07s) both;
+}
+
+/* Name and the two lines under it, centred as one block */
+.wb-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.wb-tagline,
+.wb-subline {
+  margin: 0;
+  white-space: nowrap;
+  animation: wb-letter-in 0.4s ease-out 1.8s both;
+}
+
+.wb-tagline {
+  color: #111111;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(0.85rem, 3vw, 1.6rem);
+  font-weight: 700;
+}
+
+.wb-subline {
+  color: #555b61;
+  font-size: clamp(0.56rem, 2.1vw, 1.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.wb-intro-skip {
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid rgba(6, 56, 91, 0.16);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #06385b;
+  font: 600 0.84rem 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes wb-collapse {
+  0% { transform: scale(3.2) rotate(-160deg); opacity: 0; }
+  20% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: scale(0.4) rotate(120deg); opacity: 0; }
+}
+
+@keyframes wb-pop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wb-slide {
+  from { transform: translateX(var(--shift, 0px)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes wb-letter-in {
+  from { transform: translateX(-14px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Show the finished logo without movement if the visitor prefers that */
+@media (prefers-reduced-motion: reduce) {
+  .wb-ring { display: none; }
+
+  .wb-mark,
+  .wb-swan,
+  .wb-letter,
+  .wb-tagline,
+  .wb-subline {
+    animation: none;
+  }
+}

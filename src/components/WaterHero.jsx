@@ -32,6 +32,7 @@ function WaterHero() {
       : true
   )
   const [contextLost, setContextLost] = useState(false)
+  const [sceneReady, setSceneReady] = useState(false) // hides the loader
 
   const activeItem = EQUIPMENT_CATALOG[activeIndex]
 
@@ -72,20 +73,13 @@ function WaterHero() {
     })
   }, [])
 
-  // GSAP coordinated entrance & desktop-only scroll parallax for left-side copy
+  // Desktop-only scroll parallax for the text (the entrance animation is in the CSS)
   useEffect(() => {
     const hero = heroRef.current
     if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const mm = gsap.matchMedia()
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.from('.wb-eyebrow', { y: 18, opacity: 0, duration: 0.62 })
-        .from('.wb-heading-line', { yPercent: 112, opacity: 0, duration: 0.82, stagger: 0.09 }, '-=0.42')
-        .from('.wb-sub', { y: 16, opacity: 0, duration: 0.62 }, '-=0.48')
-        .from('.wb-actions .btn', { y: 14, opacity: 0, duration: 0.56, stagger: 0.08 }, '-=0.4')
-        .from('.wb-showcase-hud', { y: 14, opacity: 0, duration: 0.6 }, '-=0.42')
-
       mm.add('(min-width: 961px)', () => {
         gsap.to('.wb-copy-inner', {
           y: -48,
@@ -141,6 +135,7 @@ function WaterHero() {
       container.appendChild(renderer.domElement)
     } catch (err) {
       console.error('WebGL initialization failed:', err)
+      setSceneReady(true) // no 3D on this device, so no endless spinner
       return
     }
 
@@ -543,6 +538,13 @@ function WaterHero() {
       frameId = requestAnimationFrame(tick)
     }
 
+    // Two frames later the first picture is on screen, so hide the loader
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!disposed) setSceneReady(true)
+      })
+    })
+
     return () => {
       disposed = true
       cancelAnimationFrame(frameId)
@@ -573,6 +575,14 @@ function WaterHero() {
         role="img"
         aria-label={`Interactive 3D showcase carousel of 7 water treatment systems, featuring ${activeItem.name}`}
       />
+
+      {/* Spinner shown until the 3D scene is ready */}
+      {!sceneReady && (
+        <div className="wb-loader" role="status">
+          <span className="wb-loader-ring" aria-hidden="true" />
+          Loading 3D view…
+        </div>
+      )}
 
       {contextLost && (
         <div className="wb-webgl-notice" role="status">

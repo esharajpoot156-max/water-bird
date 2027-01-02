@@ -135,6 +135,9 @@ function ServiceSection() {
       }
     }
 
+    let autoScrollTimer = 0
+    let autoScrolledNext = false
+
     // GSAP ScrollTrigger scrub tied directly to scroll progress (seamless forward + reverse)
     const st = ScrollTrigger.create({
       trigger: track,
@@ -147,6 +150,29 @@ function ServiceSection() {
         if (reducedMotion) {
           scrollState.progress = self.progress
           syncActiveDom(self.progress)
+        }
+
+        // Smoothly glide to Customers once visitor finishes Service 10 scrolling downward
+        if (self.progress >= 0.992 && self.direction > 0 && !autoScrolledNext) {
+          if (!autoScrollTimer) {
+            autoScrollTimer = window.setTimeout(() => {
+              autoScrollTimer = 0
+              if (autoScrolledNext || scrollState.targetProgress < 0.97) return
+              autoScrolledNext = true
+              const nextSec = document.getElementById('customers-section')
+              if (nextSec) {
+                nextSec.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            }, 480)
+          }
+        } else if (self.progress < 0.94) {
+          if (autoScrollTimer) {
+            window.clearTimeout(autoScrollTimer)
+            autoScrollTimer = 0
+          }
+          if (self.progress < 0.72) {
+            autoScrolledNext = false
+          }
         }
       },
     })
@@ -618,6 +644,7 @@ function ServiceSection() {
       disposed = true
       triggerZoomRef.current = null
       cancelAnimationFrame(rafId)
+      if (autoScrollTimer) window.clearTimeout(autoScrollTimer)
       timers.forEach((id) => window.clearTimeout(id))
       timers.clear()
       st.kill()

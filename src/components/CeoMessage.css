@@ -1,6 +1,7 @@
 /* Executive Animated Leadership Section */
 .ceo-section {
   position: relative;
+  scroll-margin-top: 64px;
   padding: clamp(5rem, 8.5vw, 7.75rem) 0;
   background: linear-gradient(180deg, #f3f9fd 0%, #ffffff 60%, #f1f8fd 100%);
   color: #072236;
